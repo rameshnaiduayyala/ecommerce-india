@@ -21,7 +21,7 @@ export function CartItemCard({
 
   return (
     <div
-      className={`py-5 flex flex-col sm:flex-row gap-4 transition-colors ${!isSelected ? "opacity-60 bg-gray-50/50 -mx-4 sm:-mx-6 px-4 sm:px-6" : ""
+        className={`flex flex-col gap-4 border-b border-[#e7f1f2] py-5 transition-colors sm:flex-row ${!isSelected ? "bg-[#f8fdfd] opacity-60 -mx-4 px-4 sm:-mx-6 sm:px-6" : ""
         }`}
     >
       {/* Checkbox */}
@@ -36,11 +36,11 @@ export function CartItemCard({
       </div>
 
       {/* Product Thumbnail */}
-      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-surface-muted border border-border overflow-hidden shrink-0 relative group">
+      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#dcecef] bg-[#eefafa] sm:h-28 sm:w-28">
         <img
           src={item.image || "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=400&q=80"}
           alt={item.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
@@ -49,13 +49,13 @@ export function CartItemCard({
         <div>
           {/* Title & Mobile Price */}
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-medium text-gray-900 hover:text-[#007185] leading-snug line-clamp-2">
+            <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[#12313b] hover:text-[#075b73] sm:text-base">
               <Link to={`/products/${item.slug || item.id}`}>
                 {item.name || item.productName}
               </Link>
             </h3>
             <div className="text-right sm:hidden shrink-0">
-              <div className="text-base font-bold text-gray-900">
+              <div className="text-base font-black text-[#c84b42]">
                 {formatPrice(unitPrice, country.currency, country.symbol)}
               </div>
             </div>
@@ -69,7 +69,7 @@ export function CartItemCard({
               </span>
             ) : (
               <>
-                <span className="text-[#067d62] font-semibold">
+                <span className="font-semibold text-[#3b8b4b]">
                   {item.maxStock ? `In stock (${item.maxStock} available)` : "In stock"}
                 </span>
                 {/* <span className="text-gray-300">|</span>
@@ -87,22 +87,22 @@ export function CartItemCard({
 
         {/* Action Buttons */}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs pt-2 border-t border-gray-100">
-          <div className="flex items-center border border-gray-300 rounded-lg bg-gray-50 shadow-2xs overflow-hidden">
+          <div className="flex items-center overflow-hidden rounded-full border border-[#b8d9df] bg-white shadow-2xs">
             <button
               type="button"
               onClick={() => onQuantityChange(item.id, item.quantity - 1)}
-              className="p-1.5 px-2 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
+              className="cursor-pointer px-2 py-1.5 text-[#075b73] transition-colors hover:bg-[#e7f8fa]"
               title="Decrease"
             >
               <Minus className="w-3 h-3" />
             </button>
-            <span className="w-8 text-center font-bold text-gray-900 select-none text-xs">
+            <span className="w-8 select-none text-center text-xs font-black text-[#12313b]">
               {item.quantity}
             </span>
             <button
               type="button"
               onClick={() => onQuantityChange(item.id, item.quantity + 1)}
-              className="p-1.5 px-2 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
+              className="cursor-pointer px-2 py-1.5 text-[#075b73] transition-colors hover:bg-[#e7f8fa]"
               title="Increase"
             >
               <Plus className="w-3 h-3" />
@@ -114,7 +114,7 @@ export function CartItemCard({
           <button
             type="button"
             onClick={() => onRemove(item.id)}
-            className="text-[#007185] hover:text-[#C7511F] hover:underline font-medium cursor-pointer"
+            className="cursor-pointer font-medium text-[#075b73] hover:text-[#c84b42] hover:underline"
           >
             Delete
           </button>
@@ -124,7 +124,7 @@ export function CartItemCard({
           <button
             type="button"
             onClick={() => onSaveForLater(item.id)}
-            className="text-[#007185] hover:text-[#C7511F] hover:underline font-medium cursor-pointer"
+            className="cursor-pointer font-medium text-[#075b73] hover:text-[#c84b42] hover:underline"
           >
             Save for later
           </button>
@@ -134,7 +134,7 @@ export function CartItemCard({
           <button
             type="button"
             onClick={() => onShare(item)}
-            className="text-[#007185] hover:text-[#C7511F] hover:underline font-medium cursor-pointer flex items-center gap-1"
+            className="flex cursor-pointer items-center gap-1 font-medium text-[#075b73] hover:text-[#c84b42] hover:underline"
           >
             <Share2 className="w-3 h-3" /> Share
           </button>
@@ -143,7 +143,7 @@ export function CartItemCard({
 
       {/* Desktop Price */}
       <div className="hidden sm:block text-right shrink-0">
-        <div className="text-lg font-bold text-gray-900">
+        <div className="text-lg font-black text-[#c84b42]">
           {formatPrice(unitPrice, country.currency, country.symbol)}
         </div>
         {mrp > unitPrice && (

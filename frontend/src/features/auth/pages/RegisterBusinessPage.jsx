@@ -43,8 +43,8 @@ export function RegisterBusinessPage() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#dbe5d1]/65 via-[#eaf0e2]/30 to-transparent" />
 
       <SEO
-        title="Vanom Wholesale & Commercial Registration | Enterprise Portal"
-        description="Register your business entity on Vanom. Unlock pallet wholesale pricing, Net-30 credit lines, and container logistics."
+        title="Aha Konaseema Wholesale Registration | Enterprise Portal"
+        description="Register your business with Aha Konaseema for sweets, gifting, and bulk ordering."
       />
 
       {/* ── Main Two-Column Container (Top-Aligned Matching Register Page) ── */}
@@ -137,7 +137,7 @@ export function RegisterBusinessPage() {
             {/* Already have an account? Sign In footer */}
             <div className="mt-6 pt-4 border-t border-slate-100 text-center">
               <p className="text-xs text-slate-500 font-medium">
-                Already registered with Vanom?{" "}
+                Already registered with Aha Konaseema?{" "}
                 <Link
                   to={ROUTES.LOGIN}
                   className="font-bold text-[#006B3C] hover:text-[#00522E] hover:underline transition-colors"

@@ -32,7 +32,7 @@ export function NewsletterAppBanner() {
 
               {subscribed ? (
                 <div className="p-3 bg-[#EAF7F0] text-[#006B3C] font-bold text-xs rounded-xl border border-[#006B3C]/20 flex items-center gap-2">
-                  ✓ Thank you for subscribing to Vanom updates!
+                  ✓ Thank you for subscribing to Aha Konaseema updates!
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export function NewsletterAppBanner() {
                 <span className="px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-[#F9BC15] text-[#003D2B] rounded-full mb-1.5">
                   Coming Soon
                 </span>
-                <span className="text-[#A3E635] font-serif font-black text-lg">Vanom™</span>
+                <span className="text-[#A3E635] font-serif font-black text-lg">Aha Konaseema</span>
                 <span className="text-[9px] text-white/60 mt-1">iOS & Android App</span>
               </div>
             </div>

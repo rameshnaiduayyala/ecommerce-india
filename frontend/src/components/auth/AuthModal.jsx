@@ -102,14 +102,14 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialRole = "B2C" }) {
         {/* Modal Header */}
         <div className="p-6 pb-4 border-b border-border/80 bg-gradient-to-b from-[#F0FDF4] to-white">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Vanom" className="h-8 w-auto object-contain" />
+            <img src="/aha-konaseema-logo.png" alt="Aha Konaseema" className="h-9 w-auto object-contain" />
             <div>
               <h2 className="text-lg font-bold text-text-primary">
-                {isSignUp ? "Create Your Vanom Account" : "Sign In to Complete Order"}
+                {isSignUp ? "Create Your Aha Konaseema Account" : "Sign In to Complete Order"}
               </h2>
               <p className="text-xs text-text-secondary">
                 {isSignUp
-                  ? "Join Vanom to order, track shipments, and earn rewards"
+                  ? "Join Aha Konaseema to order, track shipments, and save favourites"
                   : "Sign in to securely process and track your checkout"}
               </p>
             </div>
@@ -124,7 +124,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialRole = "B2C" }) {
                 <button
                   type="button"
                   onClick={() => {
-                    setEmail("customer@vanom.com");
+                    setEmail("customer@ahakonaseema.in");
                     setPassword("Customer@123456");
                   }}
                   className="px-2 py-0.5 text-[10px] font-semibold rounded bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer"
@@ -144,7 +144,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialRole = "B2C" }) {
                 <button
                   type="button"
                   onClick={() => {
-                    setEmail("admin@vanom.com");
+                    setEmail("admin@ahakonaseema.in");
                     setPassword("Admin@123456");
                   }}
                   className="px-2 py-0.5 text-[10px] font-semibold rounded bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
@@ -263,7 +263,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, initialRole = "B2C" }) {
             >
               {isSignUp
                 ? "Already have an account? Sign In"
-                : "New to Vanom? Create an account"}
+                : "New to Aha Konaseema? Create an account"}
             </button>
           </div>
         </form>

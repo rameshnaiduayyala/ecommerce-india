@@ -9,8 +9,8 @@ export function EmptyCartView({ recommendedProducts, country, onAddToCart }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <SEO
-        title="Shopping Cart | Vanom Store"
-        description="View your shopping cart items, manage quantities, and proceed to secure checkout on Vanom."
+        title="Your Bag | Aha Konaseema"
+        description="View your Indian sweets and Putharekulu order before secure checkout on Aha Konaseema."
         noindex={true}
       />
       <div className="bg-white rounded-2xl border border-border p-8 md:p-12 shadow-sm text-center">

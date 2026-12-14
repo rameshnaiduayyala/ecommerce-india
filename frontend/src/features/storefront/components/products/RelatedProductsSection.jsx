@@ -17,7 +17,7 @@ export function RelatedProductsSection({ relatedProducts = [], category = null }
         </h3>
         <Link
           to={viewAllUrl}
-          className="text-xs font-bold text-[#006B3C] hover:text-[#003D2B] flex items-center gap-1 transition-colors"
+          className="flex items-center gap-1 text-xs font-bold text-[#075b73] transition-colors hover:text-[#0b9db2]"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />

@@ -34,14 +34,14 @@ export function CartPage() {
 
   // ── Main layout ─────────────────────────────────────────────────────────────
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="min-h-screen bg-[#fffdf5] px-4 py-8 sm:px-6 lg:px-8">
       <SEO
-        title={`Shopping Cart (${page.cart.items.length} items) | Vanom`}
-        description="Review items in your Vanom shopping cart and proceed to secure checkout."
+        title={`Your Bag (${page.cart.items.length} items) | Aha Konaseema`}
+        description="Review your Aha Konaseema sweets and Putharekulu order before secure checkout."
         noindex={true}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* ── Left column ── */}
         <div className="lg:col-span-8 space-y-6">
           <CartItemList

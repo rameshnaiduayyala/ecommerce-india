@@ -86,7 +86,7 @@ export function useRegisterForm() {
 
       addToast({
         title: "Account Created!",
-        message: `Welcome to Vanom, ${formData.firstName || formData.email}!`,
+        message: `Welcome to Aha Konaseema, ${formData.firstName || formData.email}!`,
         type: "success",
       });
 

@@ -1039,7 +1039,7 @@ model StoreSetting {
   id                  String   @id @default(cuid())
   
   // General Store Details
-  storeName           String   @default("Vanom")
+  storeName           String   @default("Aha Konaseema")
   storeTagline        String?
   description         String?
   logoUrl             String?

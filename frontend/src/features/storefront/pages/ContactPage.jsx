@@ -21,7 +21,7 @@ import {
   Truck,
   Building,
 } from "lucide-react";
-import { VANOM_COMPANY_DETAILS } from "../../../constants/company.js";
+import { AHA_COMPANY_DETAILS } from "../../../constants/company.js";
 import { useStoreSettingsStore } from "../../../stores/store.store.js";
 import { contactService } from "../../../services/api/contact.service.js";
 
@@ -42,9 +42,9 @@ export function ContactPage() {
     fetchPublicStore();
   }, [fetchPublicStore]);
 
-  const storeName = store?.storeName || "Vanom";
-  const contactEmail = store?.supportEmail || store?.email || VANOM_COMPANY_DETAILS.contact.email;
-  const contactPhone = store?.phone || store?.whatsapp || VANOM_COMPANY_DETAILS.contact.phone;
+  const storeName = store?.storeName || "Aha Konaseema";
+  const contactEmail = store?.supportEmail || store?.email || AHA_COMPANY_DETAILS.contact.email;
+  const contactPhone = store?.phone || store?.whatsapp || AHA_COMPANY_DETAILS.contact.phone;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -82,11 +82,11 @@ export function ContactPage() {
   const faqs = [
     {
       q: "Where do you ship orders from?",
-      a: "All North American orders are shipped directly from our primary fulfillment centers in Dallas, TX, New York, and Toronto, ON with standard 2-4 business day tracked delivery.",
+      a: "Every order is packed fresh in India and shipped across India with reliable, trackable delivery.",
     },
     {
-      q: "Are all Vanom products certified organic?",
-      a: "Yes. Every single item in our catalog carries verified USDA Organic and Canada Organic certifications, Non-GMO verification, and undergoes independent laboratory batch purity testing.",
+      q: "Are your sweets made fresh?",
+      a: "Our sweets and Putharekulu are prepared in small batches using traditional recipes and carefully sourced ingredients.",
     },
     {
       q: "How can I track my existing order?",
@@ -102,7 +102,7 @@ export function ContactPage() {
     <>
       <SEO
         title={`Contact Us | 24/7 Customer Care & Support | ${storeName}`}
-        description={`Get in touch with the ${storeName} team for certified organic order inquiries, shipping assistance, and wholesale B2B partnerships across the US and Canada.`}
+        description={`Get in touch with the ${storeName} team for order help, delivery assistance, gifting, and wholesale inquiries across India.`}
         canonicalUrl="/contact"
       />
 
@@ -119,9 +119,9 @@ export function ContactPage() {
         </div>
 
         {/* ── Hero Section ── */}
-        <section className="relative overflow-hidden bg-[#003D2B] text-white py-16 sm:py-24">
+        <section className="relative overflow-hidden bg-[#075b73] py-16 text-white sm:py-24">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#A3E635_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#006B3C]/50 rounded-full blur-3xl pointer-events-none" />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#0b9db2]/50 blur-3xl" />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-8 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-200">
@@ -191,7 +191,7 @@ export function ContactPage() {
                   {contactPhone}
                 </span>
                 <span className="text-[11px] text-gray-500">
-                  {VANOM_COMPANY_DETAILS.contact.operatingHours}
+                  {AHA_COMPANY_DETAILS.contact.operatingHours}
                 </span>
               </div>
             </a>
@@ -513,7 +513,7 @@ export function ContactPage() {
                   to={ROUTES.OUR_STORY}
                   className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-xs sm:text-sm transition-all shadow-xs"
                 >
-                  About Vanom
+                  About Aha Konaseema
                 </Link>
               </div>
             </div>

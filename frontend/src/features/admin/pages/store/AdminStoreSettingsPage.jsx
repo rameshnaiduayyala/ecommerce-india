@@ -30,7 +30,7 @@ import { Input, Textarea } from "@/components/ui/Input.jsx";
 import { Badge } from "@/components/ui/Badge.jsx";
 
 const DEFAULT_STORE_DATA = {
-  storeName: "Vanom",
+  storeName: "Aha Konaseema",
   storeTagline: "Premium eCommerce Platform",
   description: "Your one-stop enterprise and retail destination.",
   logoUrl: "",
@@ -56,7 +56,7 @@ const DEFAULT_STORE_DATA = {
   youtubeUrl: "",
   isMaintenanceMode: false,
   maintenanceMessage: "We are currently performing routine maintenance. Please check back shortly.",
-  announcementBarText: "🎉 Welcome to Vanom! Free shipping on bulk orders.",
+  announcementBarText: "🎉 Welcome to Aha Konaseema! Fresh Indian sweets delivered across India.",
   isAnnouncementActive: false,
   defaultCurrency: "USD",
   lowStockThreshold: 5,

@@ -12,8 +12,8 @@ export function ForgotPasswordPage() {
   return (
     <div className="min-h-[75vh] flex items-center justify-center bg-[#F8FAF9] px-4 py-12">
       <SEO
-        title="Reset Password | Vanom"
-        description="Reset your Vanom account password securely."
+        title="Reset Password | Aha Konaseema"
+        description="Reset your Aha Konaseema account password securely."
         noindex={true}
       />
       <div className="max-w-md w-full p-6 sm:p-8 rounded-3xl bg-white border border-[#DCE8DF] space-y-5 text-center shadow-xl shadow-emerald-950/[0.04]">

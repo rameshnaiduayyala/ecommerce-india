@@ -101,7 +101,7 @@ export function PublicHeader() {
   const [activeIndex, setActiveIndex] = useState(-1);
   const [recentSearches, setRecentSearches] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("vanom_recent_searches") || "[]");
+      return JSON.parse(localStorage.getItem("aha_recent_searches") || "[]");
     } catch {
       return [];
     }
@@ -194,7 +194,7 @@ export function PublicHeader() {
     try {
       const updated = [clean, ...recentSearches.filter((s) => s.toLowerCase() !== clean.toLowerCase())].slice(0, 8);
       setRecentSearches(updated);
-      localStorage.setItem("vanom_recent_searches", JSON.stringify(updated));
+    localStorage.setItem("aha_recent_searches", JSON.stringify(updated));
     } catch {}
   };
 
@@ -203,7 +203,7 @@ export function PublicHeader() {
     try {
       const updated = recentSearches.filter((s) => s !== term);
       setRecentSearches(updated);
-      localStorage.setItem("vanom_recent_searches", JSON.stringify(updated));
+    localStorage.setItem("aha_recent_searches", JSON.stringify(updated));
     } catch {}
   };
 
@@ -211,7 +211,7 @@ export function PublicHeader() {
     e?.stopPropagation();
     try {
       setRecentSearches([]);
-      localStorage.removeItem("vanom_recent_searches");
+    localStorage.removeItem("aha_recent_searches");
     } catch {}
   };
 

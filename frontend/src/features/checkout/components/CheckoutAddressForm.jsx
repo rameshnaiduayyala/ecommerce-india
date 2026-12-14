@@ -33,16 +33,16 @@ export function CheckoutAddressForm({
       addressValidation.normalizedAddress.addressLine1?.toLowerCase() !== formData.addressLine1?.toLowerCase());
 
   return (
-    <div className="p-6 rounded-2xl bg-white border border-border shadow-xs space-y-4">
+    <div className="space-y-4 rounded-[26px] border border-[#dcecef] bg-white p-6 shadow-sm">
       <div className="flex items-center gap-2 pb-3 border-b border-border">
-        <div className="w-8 h-8 rounded-full bg-[#185e3e]/10 flex items-center justify-center">
-          <Truck className="w-4 h-4 text-[#185e3e]" />
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e7f8fa]">
+          <Truck className="h-4 w-4 text-[#075b73]" />
         </div>
         <div>
-          <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+          <h3 className="text-sm font-black uppercase tracking-wider text-[#12313b]">
             Delivery Address
           </h3>
-          <p className="text-[11px] text-gray-500">{country.flag} Shipping to {country.name}</p>
+          <p className="text-[11px] text-[#78959b]">🇮🇳 Delivering across India</p>
         </div>
       </div>
 

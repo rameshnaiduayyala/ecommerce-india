@@ -302,7 +302,7 @@ export function ProductDetailsPage() {
       try {
         await navigator.share({
           title,
-          text: subtitle || `Check out ${title} on Vanom Organics`,
+          text: subtitle || `Check out ${title} on Aha Konaseema`,
           url: shareUrl,
         });
         return;

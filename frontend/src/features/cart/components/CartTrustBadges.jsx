@@ -11,7 +11,7 @@ export function CartTrustBadges() {
   return (
     <div className="bg-white rounded-2xl border border-border p-4 shadow-2xs space-y-3">
       <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-        Vanom Buyer Assurance
+        Aha Konaseema Buyer Assurance
       </h4>
       <div className="space-y-2.5 text-xs text-text-secondary">
         {BADGES.map(({ icon: Icon, color, text }) => (

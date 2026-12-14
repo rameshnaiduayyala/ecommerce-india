@@ -13,7 +13,7 @@ export function EnterpriseSidebar({
   collapsed = false,
   navGroups = [],
   brand = {
-    title: "VANOM",
+    title: "Aha Konaseema",
     subtitle: "Admin Portal",
     logoPath: "/admin/dashboard",
     logoSrc: defaultLogo,
@@ -88,7 +88,7 @@ export function EnterpriseSidebar({
           >
             <img
               src={brand.logoSrc || defaultLogo}
-              alt={brand.title || "Vanom"}
+              alt={brand.title || "Aha Konaseema"}
               className="h-9 w-auto max-w-[140px] object-contain drop-shadow-xs group-hover:scale-102 transition-transform duration-200"
             />
             <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/25 text-[10px] text-emerald-300 font-bold tracking-wide">
@@ -100,11 +100,11 @@ export function EnterpriseSidebar({
           <Link
             to={brand.logoPath || "/admin/dashboard"}
             className="mx-auto w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center p-1.5 hover:bg-white/15 transition-all shadow-inner"
-            title={brand.title || "Vanom"}
+            title={brand.title || "Aha Konaseema"}
           >
             <img
               src={brand.logoSrc || defaultLogo}
-              alt={brand.title || "Vanom"}
+              alt={brand.title || "Aha Konaseema"}
               className="w-full h-full object-contain"
             />
           </Link>
@@ -281,7 +281,7 @@ export function EnterpriseSidebar({
                 V
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-white truncate">Vanom Console</p>
+              <p className="text-xs font-semibold text-white truncate">Aha Konaseema Console</p>
                 <p className="text-[10px] text-emerald-400/60">v1.2.0 • Live</p>
               </div>
             </div>

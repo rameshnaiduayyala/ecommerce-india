@@ -59,14 +59,14 @@ export function TaxInvoiceModal({
               <div className="flex items-center gap-3">
                 <img
                   src={vanomLogo}
-                  alt="Vanom Enterprise Logo"
+                  alt="Aha Konaseema Enterprise Logo"
                   className="h-10 sm:h-12 w-auto object-contain"
                 />
               </div>
               <div className="text-[11px] text-text-muted mt-2 space-y-0.5 pl-1">
                 <p>GSTIN: 27AABCV1234F1Z9</p>
-                <p>Vanom Logistics Park, Sector 18, Gurugram, Haryana - 122015, India</p>
-                <p>Support: support@vanom.com | +91 1800-123-VANOM</p>
+                <p>Aha Konaseema Foods, Konaseema, Andhra Pradesh, India</p>
+                <p>Support: support@ahakonaseema.in | +91 79894 19864</p>
               </div>
             </div>
 

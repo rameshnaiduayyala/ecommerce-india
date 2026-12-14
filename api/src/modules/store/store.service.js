@@ -15,7 +15,7 @@ export async function getStore(autoCreateDefault = false) {
   if (!store && autoCreateDefault) {
     store = await prisma.storeSetting.create({
       data: {
-        storeName: "Vanom",
+        storeName: "Aha Konaseema",
         defaultCurrency: "INR",
         taxRatePercentage: 0
       }

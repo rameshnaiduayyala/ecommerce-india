@@ -55,7 +55,7 @@ export function B2BLayout() {
           collapsed={collapsed}
           navGroups={B2B_NAV_CONFIG}
           brand={{
-            title: "Vanom",
+            title: "Aha Konaseema",
             subtitle: "Wholesale Portal",
             logoSrc: vanomLogo,
             logoPath: ROUTES.B2B.DASHBOARD,

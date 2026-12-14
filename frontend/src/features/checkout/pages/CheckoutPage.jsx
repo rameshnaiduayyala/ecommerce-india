@@ -19,19 +19,19 @@ export function CheckoutPage() {
   const checkout = useCheckout();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="min-h-screen bg-[#fffdf5] px-4 py-8 sm:px-6 lg:px-8">
       <SEO
-        title="Secure Checkout | Vanom"
-        description="Complete your order securely with 256-bit encrypted checkout."
+        title="Secure Checkout | Aha Konaseema"
+        description="Complete your Aha Konaseema sweets order securely with Razorpay."
         noindex={true}
       />
 
       {/* ── Page header ───────────────────────────────────────────── */}
-      <div className="flex items-center justify-between pb-4 border-b border-border">
+      <div className="mx-auto flex max-w-7xl items-center justify-between border-b border-[#dcecef] pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Secure Checkout</h1>
-          <p className="text-xs text-gray-500 mt-0.5">
-            {checkout.country.flag} Shipping to {checkout.country.name}
+          <h1 className="text-2xl font-black tracking-tight text-[#12313b]">Complete your order</h1>
+          <p className="mt-0.5 text-xs text-[#78959b]">
+            🇮🇳 Shipping across India · Pay securely in INR
           </p>
         </div>
         <Badge variant="brand" size="md" className="flex items-center gap-1">
@@ -40,7 +40,7 @@ export function CheckoutPage() {
       </div>
 
       {/* ── Two-column layout ─────────────────────────────────────── */}
-      <form onSubmit={checkout.handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <form onSubmit={checkout.handleSubmit} className="mx-auto grid max-w-7xl grid-cols-1 gap-8 pt-8 lg:grid-cols-3">
 
         {/* Left: Shipping Address & Carrier Options */}
         <div className="lg:col-span-2 space-y-6">
@@ -72,14 +72,14 @@ export function CheckoutPage() {
           />
 
           {/* Secure Payment Assurance */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#dcecef] bg-[#f8fdfd] p-4 text-xs">
             <div className="flex items-center gap-2.5 text-slate-700">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100/70 text-emerald-800 flex items-center justify-center shrink-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#e7f8fa] text-[#075b73]">
                 <Lock className="w-4 h-4" />
               </div>
               <div>
-                <p className="font-bold text-slate-900 text-xs">Secure Payment with Razorpay</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs font-bold text-[#12313b]">Secure Payment with Razorpay</p>
+                <p className="text-[11px] text-[#78959b]">
                   Instant UPI (Google Pay, PhonePe, Paytm), RuPay / Debit & Credit Cards, NetBanking, and Wallets.
                 </p>
               </div>

@@ -1,12 +1,12 @@
 /**
- * VANOM Corporate Company Details & Addresses
+ * Aha Konaseema company details and addresses
  * Official brand legal entity information, international office headquarters, and tax registrations.
  */
 
-export const VANOM_COMPANY_DETAILS = {
-  legalName: "VANOM Global Supply Chain & Commerce Ltd.",
-  brandName: "VANOM",
-  tradingName: "VANOM International Commerce",
+export const AHA_COMPANY_DETAILS = {
+  legalName: "Aha Konaseema Foods & Commerce",
+  brandName: "Aha Konaseema",
+  tradingName: "Aha Konaseema",
   registrationNumber: "VN-INT-2026-98421",
 
   // Tax & Fiscal IDs
@@ -19,17 +19,17 @@ export const VANOM_COMPANY_DETAILS = {
   // Primary Contact Channels
   contact: {
     email: "ayyalarameshnaidu@gmail.com",
-    corporateEmail: "corporate.billing@vanom-global.com",
-    enterpriseSupport: "enterprise@vanom-global.com",
+    corporateEmail: "orders@ahakonaseema.in",
+    enterpriseSupport: "business@ahakonaseema.in",
     phone: "+91 7989419864",
-    tollFreeUS: "+1 (800) 555-VANOM",
+    tollFreeUS: "+91 7989419864",
     operatingHours: "Mon – Sat, 9:00 AM – 8:00 PM IST",
-    website: "https://vanom-commerce.com",
+    website: "https://ahakonaseema.in",
   },
 
   // Global Corporate Offices & Regional Warehouses
   headquarters: {
-    name: "VANOM Global HQ",
+    name: "Aha Konaseema HQ",
     line1: "100 World Trade Center Blvd, Suite 400",
     city: "New York",
     state: "NY",
@@ -41,7 +41,7 @@ export const VANOM_COMPANY_DETAILS = {
   offices: [
     {
       region: "United States",
-      entity: "Vanom Logistics Inc",
+      entity: "Aha Konaseema Logistics",
       line1: "450 Lexington Avenue",
       city: "New York",
       state: "NY",
@@ -52,7 +52,7 @@ export const VANOM_COMPANY_DETAILS = {
     },
     {
       region: "Canada",
-      entity: "Vanom Canada Inc",
+      entity: "Aha Konaseema Distribution",
       line1: "300 Yonge Street, Suite 1500",
       city: "Toronto",
       state: "Ontario",

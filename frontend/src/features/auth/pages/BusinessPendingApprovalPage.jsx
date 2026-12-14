@@ -27,7 +27,7 @@ export function BusinessPendingApprovalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAF9] text-[#1E2922] flex flex-col justify-between font-sans">
       <SEO
-        title="Application Submitted | Vanom Wholesale"
+        title="Application Submitted | Aha Konaseema Wholesale"
         description="Your B2B business application has been submitted and is currently under review by our compliance team."
         noindex={true}
       />
@@ -35,7 +35,7 @@ export function BusinessPendingApprovalPage() {
       {/* Top minimal header */}
       <header className="px-6 py-5 border-b border-[#E3EBE6] bg-white/80 backdrop-blur-md sticky top-0 z-20 flex items-center justify-between">
         <Link to={ROUTES.HOME} className="flex items-center gap-2">
-          <img src="/logo.png" alt="Vanom" className="h-9 w-auto object-contain" />
+          <img src="/aha-konaseema-logo.png" alt="Aha Konaseema" className="h-9 w-auto object-contain" />
         </Link>
         <div className="flex items-center gap-3 text-xs font-semibold text-[#5E7D67]">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
@@ -134,11 +134,11 @@ export function BusinessPendingApprovalPage() {
               <span className="flex items-center gap-1.5">
                 <HelpCircle className="w-3.5 h-3.5 text-[#00875A]" /> Need expedited review?
               </span>
-              <a href="mailto:support@vanom.com" className="flex items-center gap-1 hover:text-[#00875A] underline">
-                <Mail className="w-3.5 h-3.5" /> wholesale@vanom.com
+              <a href="mailto:support@ahakonaseema.in" className="flex items-center gap-1 hover:text-[#00875A] underline">
+                <Mail className="w-3.5 h-3.5" /> business@ahakonaseema.in
               </a>
               <span className="flex items-center gap-1 text-[#5E7D67]">
-                <PhoneCall className="w-3.5 h-3.5" /> +91 (800) 555-VANOM
+                <PhoneCall className="w-3.5 h-3.5" /> +91 79894 19864
               </span>
             </div>
 

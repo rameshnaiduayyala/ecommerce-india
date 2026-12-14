@@ -10,7 +10,7 @@ export function QuickLoginSwitcher({
     {
       role: "CUSTOMER",
       name: "Customer",
-      email: "customer@vanom.com",
+      email: "customer@ahakonaseema.in",
       password: "Customer@123456",
       icon: User,
       badge: "B2C Retail",
@@ -30,7 +30,7 @@ export function QuickLoginSwitcher({
     {
       role: "ADMIN",
       name: "Superadmin",
-      email: "admin@vanom.com",
+      email: "admin@ahakonaseema.in",
       password: "Admin@123456",
       icon: ShieldCheck,
       badge: "Portal Admin",

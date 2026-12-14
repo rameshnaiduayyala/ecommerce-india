@@ -31,53 +31,53 @@ export function OurStoryPage() {
     },
     {
       year: "2024",
-      title: "North America Expansion",
-      desc: "Established logistics and fulfillment hubs in New York and Toronto, delivering verified organic goods across the continental United States and Canada.",
+      title: "Konaseema to every home",
+      desc: "Built an India-first delivery network so traditional sweets can travel fresh from Konaseema to families across the country.",
     },
     {
       year: "2026",
       title: "Omnichannel & B2B Excellence",
-      desc: "Serving over 100,000 conscious households and hundreds of enterprise wholesale partners with strict batch testing and zero-compromise purity.",
+      desc: "Serving families, festive gifting, and business partners with dependable quality, thoughtful packaging, and zero-compromise freshness.",
     },
   ];
 
   const pillars = [
     {
       icon: Leaf,
-      title: "100% Certified Organic",
-      desc: "Every crop and ingredient is verified organic, non-GMO, and cultivated without synthetic pesticides, hormones, or chemical fertilizers.",
+      title: "Traditional by nature",
+      desc: "We protect the recipes, techniques, and ingredients that make Indian sweets feel like home.",
     },
     {
       icon: ShieldCheck,
-      title: "Rigorous 3-Tier Lab Testing",
-      desc: "Every harvest batch undergoes third-party purity testing for heavy metals, micro-toxins, and residue before it ever earns the Vanom seal.",
+      title: "Freshness you can trust",
+      desc: "Every batch is prepared, packed, and checked with care before it leaves our kitchen.",
     },
     {
       icon: Globe,
-      title: "Transparent Ethical Trade",
-      desc: "We ensure our farmer partners receive above-market compensation, reinvesting into clean soil restoration and rural family community welfare.",
+      title: "Made in India",
+      desc: "We work with local makers and ingredient partners to keep value, craft, and opportunity rooted in India.",
     },
     {
       icon: Heart,
-      title: "Eco-Conscious Stewardship",
-      desc: "From biodegradable pouch liners to recycled shipping cartons, we relentlessly minimize waste and lower carbon emissions per shipment.",
+      title: "Thoughtful packaging",
+      desc: "From festive gifting to everyday orders, our packaging is designed to protect the sweet and reduce unnecessary waste.",
     },
   ];
 
   const leadershipCommitments = [
     {
       quote:
-        "True wellness cannot be built on compromise. When we started Vanom, our promise was clear: if an ingredient isn't safe and nourishing enough for our own children and elders, it will never enter our catalog.",
-      author: "The Vanom Founding Team",
-      role: "Vanom Global Operations, New York & Toronto",
+        "Tradition cannot be built on compromise. When we started Aha Konaseema, our promise was clear: every sweet should be worthy of our own family table.",
+      author: "The Aha Konaseema Founding Team",
+      role: "Aha Konaseema Operations, Andhra Pradesh",
     },
   ];
 
   return (
     <>
       <SEO
-        title="Our Story | The Vanom Organic Journey"
-        description="Discover the story behind Vanom. Learn about our commitment to certified organic nutrition, fair farm-gate pricing, and transparent wellness across the United States and Canada."
+        title="Our Story | Aha Konaseema"
+        description="Discover the story behind Aha Konaseema and our commitment to traditional Indian sweets, Putharekulu, and thoughtful gifting."
         canonicalUrl="/about"
       />
 
@@ -94,14 +94,14 @@ export function OurStoryPage() {
         </div>
 
         {/* ── Hero Section ── */}
-        <section className="relative overflow-hidden bg-[#003D2B] text-white py-16 sm:py-24">
+        <section className="relative overflow-hidden bg-[#075b73] py-16 text-white sm:py-24">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#A3E635_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
           <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#006B3C]/50 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-8 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-200">
               <Sparkles className="w-3.5 h-3.5 text-[#F9BC15]" />
-              The Vanom Story
+              The Aha Konaseema Story
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
@@ -110,8 +110,8 @@ export function OurStoryPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-emerald-100/80 max-w-2xl mx-auto leading-relaxed">
-              We started Vanom with a radical conviction: the food and wellness essentials we invite
-              into our homes should be 100% pure, unadulterated, and respectfully grown.
+              Aha Konaseema began with a simple conviction: traditional sweets should feel as special,
+              honest, and memorable as the moments they celebrate.
             </p>
 
             {/* Quick Stats Pill Strip */}
@@ -154,7 +154,7 @@ export function OurStoryPage() {
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 In an era of industrial shortcuts, chemical preservation, and convoluted supply
                 chains, consumers have been forced to guess what truly goes into their bodies. We
-                founded Vanom to eliminate that compromise.
+                founded Aha Konaseema to keep that promise.
               </p>
 
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -190,12 +190,12 @@ export function OurStoryPage() {
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-black tracking-tight leading-snug">
-                  The Vanom Pure Standard™
+                  The Aha Konaseema Freshness Standard™
                 </h3>
 
                 <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
                   Before any batch of organic pantry staples, herbal wellness infusions, or pure
-                  oils is packed into a Vanom carton, it undergoes analytical testing in accredited
+                  sweets are packed into an Aha Konaseema box, every order is checked with care
                   laboratories.
                 </p>
 
@@ -362,7 +362,7 @@ export function OurStoryPage() {
             <div className="p-8 sm:p-12 rounded-3xl bg-emerald-50 border border-emerald-200/70 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-1 text-center md:text-left">
                 <h3 className="text-xl sm:text-2xl font-black text-[#003D2B] tracking-tight">
-                  Experience the Vanom Purity Difference
+                  Experience the Aha Konaseema Difference
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600">
                   Explore our carefully curated organic pantry, wellness, and ethical living selection.

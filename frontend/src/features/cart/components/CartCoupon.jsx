@@ -20,7 +20,7 @@ export function CartCoupon({
             type="text"
             value={couponCode}
             onChange={(e) => setCouponCode(e.target.value)}
-            placeholder="e.g. VANOM10"
+            placeholder="e.g. AHA10"
             className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#007185] uppercase"
           />
           <button

@@ -8,7 +8,7 @@ import {
   Linkedin,
   Twitter,
 } from "lucide-react";
-import { VANOM_COMPANY_DETAILS } from "../../constants/company.js";
+import { AHA_COMPANY_DETAILS } from "../../constants/company.js";
 import { useStoreSettingsStore } from "../../stores/store.store.js";
 
 export function PublicFooter() {
@@ -25,7 +25,7 @@ export function PublicFooter() {
     store?.description ||
     "Authentic Konaseema sweets, Putharekulu, savouries and traditional flavours, made with care and delivered fresh across India.";
   const logoUrl = store?.logoUrl || "/aha-konaseema-logo.png";
-  const legalName = store?.legalName || storeName || VANOM_COMPANY_DETAILS.legalName;
+  const legalName = store?.legalName || storeName || AHA_COMPANY_DETAILS.legalName;
 
   const socialLinks = [
     { href: store?.facebookUrl, icon: Facebook, label: "Facebook" },

@@ -62,7 +62,7 @@ export function B2BStatusGate({ status }) {
         <div className="flex items-center gap-3">
           <img
             src={vanomLogo}
-            alt="Vanom"
+            alt="Aha Konaseema"
             className="h-7 w-auto object-contain"
           />
           <span className="text-xs font-black uppercase tracking-widest text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
@@ -332,7 +332,7 @@ export function B2BStatusGate({ status }) {
 
       {/* ── Footer ── */}
       <footer className="w-full max-w-4xl text-center text-xs text-slate-400 py-4 border-t border-slate-200/80">
-        Vanom Wholesale Portal • Need immediate assistance? Call <span className="font-semibold text-slate-600">+1 (800) 555-0199</span> or email <span className="font-semibold text-slate-600">b2b-support@vanom.com</span>
+        Aha Konaseema Wholesale Portal • Need assistance? Call <span className="font-semibold text-slate-600">+91 79894 19864</span> or email <span className="font-semibold text-slate-600">business@ahakonaseema.in</span>
       </footer>
     </div>
   );

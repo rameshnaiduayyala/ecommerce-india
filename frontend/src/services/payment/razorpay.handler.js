@@ -61,9 +61,9 @@ export async function openRazorpayCheckout(paymentIntent, orderData, onSuccess, 
         order_id: rzpOrderId.startsWith("order_") ? rzpOrderId : undefined,
         amount: amountInPaise,
         currency: paymentIntent.currency || "INR",
-        name: "Vanom Ecommerce",
+        name: "Aha Konaseema",
         description: `Order #${orderData.orderNumber || orderData.orderId || ""}`,
-        image: "/vanom-logo.png",
+        image: "/aha-konaseema-logo.png",
         handler: async (response) => {
           try {
             // Verify payment signature on backend
@@ -97,7 +97,7 @@ export async function openRazorpayCheckout(paymentIntent, orderData, onSuccess, 
           orderNumber: orderData.orderNumber,
         },
         theme: {
-          color: "#185e3e", // Vanom brand color
+          color: "#075b73", // Aha Konaseema brand color
         },
         modal: {
           ondismiss: () => {

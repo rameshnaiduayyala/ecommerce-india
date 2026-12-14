@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useUIStore } from "../../../stores/ui.store.js";
 
 const VALID_COUPONS = {
-  VANOM10: { type: "percent", value: 10, label: "10% OFF Storewide" },
+  AHA10: { type: "percent", value: 10, label: "10% OFF Storewide" },
   SAVE10:  { type: "percent", value: 10, label: "10% OFF Storewide" },
   SUPER50: { type: "flat",    value: 50, label: "$50 Instant Discount" },
   FLAT50:  { type: "flat",    value: 50, label: "$50 Instant Discount" },
@@ -37,7 +37,7 @@ export function useCartCoupon(selectedSubtotal) {
         type: "success",
       });
     } else {
-      setCouponError("Invalid coupon code. Try 'VANOM10' or 'SUPER50'.");
+      setCouponError("Invalid coupon code. Try 'AHA10' or 'SUPER50'.");
     }
   };
 

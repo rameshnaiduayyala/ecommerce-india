@@ -52,7 +52,7 @@ export function CareersPage() {
     },
     {
       icon: Leaf,
-      title: "Vanom Product Allowance",
+      title: "Aha Konaseema Product Allowance",
       desc: "Monthly generous credit to experience and enjoy our entire certified organic wellness catalog.",
     },
     {
@@ -88,7 +88,7 @@ export function CareersPage() {
     setSubmitted(true);
     toast.success(
       "Profile Received!",
-      "Thank you for your interest in Vanom. We have added your profile to our talent pool and will reach out when a relevant position opens."
+      "Thank you for your interest in Aha Konaseema. We have added your profile to our talent pool and will reach out when a relevant position opens."
     );
     setFormData({
       fullName: "",
@@ -103,8 +103,8 @@ export function CareersPage() {
   return (
     <>
       <SEO
-        title="Careers at Vanom | Join Our Team"
-        description="Explore career opportunities at Vanom. Join our remote-first team building the future of certified organic lifestyle, ethical commerce, and clean living across North America."
+        title="Careers at Aha Konaseema | Join Our Team"
+        description="Explore career opportunities at Aha Konaseema and help bring traditional Indian sweets to more families."
         canonicalUrl="/careers"
       />
 
@@ -129,7 +129,7 @@ export function CareersPage() {
           <div className="relative max-w-4xl mx-auto px-4 sm:px-8 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-200">
               <Sparkles className="w-3.5 h-3.5 text-[#F9BC15]" />
-              Careers at Vanom
+              Careers at Aha Konaseema
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
@@ -354,7 +354,7 @@ export function CareersPage() {
                         onChange={(e) =>
                           setFormData((prev) => ({ ...prev, note: e.target.value }))
                         }
-                        placeholder="Brief summary of your skills, accomplishments, and what kind of impact you'd like to create at Vanom..."
+                        placeholder="Brief summary of your skills, accomplishments, and what kind of impact you'd like to create at Aha Konaseema..."
                         className="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#003D2B] focus:ring-1 focus:ring-[#003D2B]"
                       />
                     </div>
@@ -378,7 +378,7 @@ export function CareersPage() {
         <section className="py-14 sm:py-20 max-w-[1200px] mx-auto px-4 sm:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
             <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
-              How We Work at Vanom
+              How We Work at Aha Konaseema
             </h2>
             <p className="text-xs sm:text-sm text-gray-600">
               Our shared values guide how we build products, treat teammates, and care for our customers.
@@ -439,7 +439,7 @@ export function CareersPage() {
             <div className="p-8 sm:p-10 rounded-3xl bg-[#003D2B] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
               <div className="space-y-1.5 text-center md:text-left">
                 <h3 className="text-xl sm:text-2xl font-black tracking-tight">
-                  Have questions about working at Vanom?
+                  Have questions about working at Aha Konaseema?
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-200/80">
                   Feel free to get in touch with our people & talent team directly.
@@ -448,11 +448,11 @@ export function CareersPage() {
 
               <div className="flex items-center gap-3 flex-wrap justify-center">
                 <a
-                  href="mailto:careers@vanom-commerce.com"
+                  href="mailto:careers@ahakonaseema.in"
                   className="px-5 py-2.5 rounded-xl bg-white text-[#003D2B] hover:bg-gray-100 font-bold text-xs sm:text-sm transition-all shadow-sm flex items-center gap-2"
                 >
                   <Mail className="w-4 h-4" />
-                  careers@vanom-commerce.com
+                  careers@ahakonaseema.in
                 </a>
                 <Link
                   to={ROUTES.CONTACT}

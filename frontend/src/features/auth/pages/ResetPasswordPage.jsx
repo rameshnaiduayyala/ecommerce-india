@@ -25,8 +25,8 @@ export function ResetPasswordPage() {
   return (
     <div className="min-h-[75vh] flex items-center justify-center bg-[#F8FAF9] px-4 py-12">
       <SEO
-        title="Set New Password | Vanom"
-        description="Choose a new password for your Vanom account."
+        title="Set New Password | Aha Konaseema"
+        description="Choose a new password for your Aha Konaseema account."
         noindex={true}
       />
       <div className="max-w-md w-full p-6 sm:p-8 rounded-3xl bg-white border border-[#DCE8DF] space-y-5 text-center shadow-xl shadow-emerald-950/[0.04]">
@@ -40,7 +40,7 @@ export function ResetPasswordPage() {
           </h2>
           <p className="text-xs text-[#5E7D67]">
             {success
-              ? "Your Vanom account password has been updated successfully."
+              ? "Your Aha Konaseema account password has been updated successfully."
               : "Enter a strong new password (at least 8 characters) for your account."}
           </p>
         </div>

@@ -29,7 +29,7 @@ export function PaymentProcessingPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <SEO title="Processing Payment | Vanom" noindex={true} />
+      <SEO title="Processing Payment | Aha Konaseema" noindex={true} />
       <div className="max-w-md mx-auto text-center space-y-6">
         <Loader2 className="w-16 h-16 mx-auto animate-spin text-[#185e3e]" />
         <h1 className="text-2xl font-bold text-gray-900">Processing Payment</h1>
@@ -52,7 +52,7 @@ export function PaymentSuccessPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <SEO title="Payment Successful | Vanom" noindex={true} />
+      <SEO title="Payment Successful | Aha Konaseema" noindex={true} />
       <div className="max-w-md mx-auto text-center space-y-6">
         <CheckCircle className="w-16 h-16 mx-auto text-emerald-500" />
         <h1 className="text-2xl font-bold text-gray-900">Payment Successful</h1>
@@ -75,7 +75,7 @@ export function PaymentCancelledPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <SEO title="Payment Cancelled | Vanom" noindex={true} />
+      <SEO title="Payment Cancelled | Aha Konaseema" noindex={true} />
       <div className="max-w-md mx-auto text-center space-y-6">
         <AlertCircle className="w-16 h-16 mx-auto text-amber-500" />
         <h1 className="text-2xl font-bold text-gray-900">Payment Cancelled</h1>

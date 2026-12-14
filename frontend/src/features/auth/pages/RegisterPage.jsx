@@ -65,7 +65,7 @@ export function RegisterPage() {
       <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch rounded-[32px] border border-white bg-white/70 p-4 shadow-[0_28px_80px_rgba(7,91,115,.16)] backdrop-blur-xl lg:p-6">
         {/* ── Left Column: Value Proposition & Brand Header ── */}
         <div className="lg:col-span-5 space-y-6 lg:space-y-7 rounded-[26px] bg-[#075B73] p-7 text-white sm:p-10 lg:pt-10">
-          {/* Badge: Join Vanom */}
+          {/* Badge: Join Aha Konaseema */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#19B7C8]/30 text-[#BDECF0] text-xs font-bold shadow-xs backdrop-blur-sm">
             <Leaf className="w-3.5 h-3.5 fill-[#F3B51B] text-[#F3B51B]" />
             <span>Join Aha Konaseema</span>

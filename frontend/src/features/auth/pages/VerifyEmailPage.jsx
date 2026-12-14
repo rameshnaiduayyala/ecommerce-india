@@ -52,8 +52,8 @@ export function VerifyEmailPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <SEO
-        title="Verify Email | Vanom"
-        description="Verify your email address to activate your Vanom account."
+        title="Verify Email | Aha Konaseema"
+        description="Verify your email address to activate your Aha Konaseema account."
       />
 
       <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-10 text-center relative overflow-hidden">

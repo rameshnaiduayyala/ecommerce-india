@@ -28,7 +28,7 @@ export function AdminLayout() {
             <Store className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-white truncate">Vanom Admin</p>
+            <p className="text-xs font-semibold text-white truncate">Aha Konaseema Admin</p>
             <p className="text-[10px] text-emerald-300/60">v1.0.0 Enterprise</p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export function AdminLayout() {
           collapsed={collapsed}
           navGroups={ADMIN_NAV_CONFIG}
           brand={{
-            title: "Vanom",
+            title: "Aha Konaseema",
             subtitle: "Admin Portal",
             logoSrc: vanomLogo,
             logoPath: ROUTES.ADMIN.DASHBOARD,

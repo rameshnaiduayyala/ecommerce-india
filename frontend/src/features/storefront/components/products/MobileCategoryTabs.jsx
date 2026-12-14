@@ -41,13 +41,13 @@ export function MobileCategoryTabs({
               onClick={() => onSelectCategory(cat.slug || cat.id)}
               className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 isSelected
-                  ? "bg-[#003D2B] text-white font-bold shadow-xs"
-                  : "bg-white text-[#2D4536] border border-[#DCE8DF] hover:bg-[#F0F7F1]"
+                  ? "bg-[#075b73] text-white font-bold shadow-xs"
+                  : "bg-white text-[#3d6872] border border-[#dcecef] hover:bg-[#e7f8fa]"
               }`}
             >
               <span>{cat.name}</span>
               <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                isSelected ? "bg-white/20 text-white font-bold" : "bg-[#EAF2ED] text-[#006B3C]"
+                isSelected ? "bg-white/20 text-white font-bold" : "bg-[#e7f8fa] text-[#075b73]"
               }`}>
                 {typeof cat.count === "number" ? cat.count : 0}
               </span>

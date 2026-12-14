@@ -236,7 +236,7 @@ export function ProductGallery({
                   onMouseEnter={() => !isVid && onSelectImage(idx)}
                   className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl border bg-transparent flex items-center justify-center overflow-hidden transition-all cursor-pointer shadow-2xs shrink-0 ${
                     isSelected
-                      ? "border-[#003D2B] ring-2 ring-[#003D2B]/30 scale-102"
+                      ? "border-[#075b73] ring-2 ring-[#0b9db2]/30 scale-102"
                       : "border-gray-200 hover:border-gray-400 opacity-70 hover:opacity-100"
                   }`}
                   title={isVid ? `Play Video ${idx + 1}` : `View image ${idx + 1}`}
@@ -264,8 +264,8 @@ export function ProductGallery({
           {/* Main Media Box */}
           <div
             ref={mainImageContainerRef}
-            className={`rounded-3xl sm:rounded-2xl border border-gray-200/90 relative aspect-square sm:aspect-[4/3] md:aspect-square w-full max-h-[520px] shadow-sm group overflow-hidden touch-pan-y ${
-              isCurrentVideo ? "cursor-default bg-black" : "cursor-crosshair bg-transparent"
+            className={`relative aspect-square w-full max-h-[560px] overflow-hidden rounded-[30px] border border-[#dcecef] shadow-[0_16px_42px_rgba(7,91,115,.08)] group touch-pan-y sm:aspect-[4/3] md:aspect-square ${
+              isCurrentVideo ? "cursor-default bg-black" : "cursor-crosshair bg-[#eefafa]"
             }`}
             onMouseEnter={handleContainerMouseEnter}
             onMouseMove={handleContainerMouseMove}
@@ -325,7 +325,7 @@ export function ProductGallery({
                 {/* ── Amazon-style Hover Magnifier Lens (Desktop - Images only) ── */}
                 {isHovering && !isViewerOpen && !isCurrentVideo && (
                   <div
-                    className="hidden lg:block absolute pointer-events-none border-2 border-emerald-600/60 bg-emerald-500/15 backdrop-brightness-95 shadow-sm rounded-lg transition-none z-20"
+                    className="pointer-events-none absolute z-20 hidden rounded-lg border-2 border-[#0b9db2]/60 bg-[#19b7c8]/15 shadow-sm backdrop-brightness-95 transition-none lg:block"
                     style={{
                       width: `${lensSize.width}px`,
                       height: `${lensSize.height}px`,
@@ -344,7 +344,7 @@ export function ProductGallery({
                         e.stopPropagation();
                         onSelectImage(selectedImage > 0 ? selectedImage - 1 : gallery.length - 1);
                       }}
-                      className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 items-center justify-center rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-emerald-800 shadow-md border border-gray-200/80 opacity-0 group-hover:opacity-100 transition-all duration-200 cursor-pointer active:scale-95"
+                      className="absolute left-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#dcecef] bg-white/90 text-[#3d6872] opacity-0 shadow-md transition-all duration-200 hover:bg-white hover:text-[#075b73] group-hover:opacity-100 active:scale-95 md:flex"
                       title="Previous"
                       aria-label="Previous media"
                     >
@@ -356,7 +356,7 @@ export function ProductGallery({
                         e.stopPropagation();
                         onSelectImage(selectedImage < gallery.length - 1 ? selectedImage + 1 : 0);
                       }}
-                      className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 items-center justify-center rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-emerald-800 shadow-md border border-gray-200/80 opacity-0 group-hover:opacity-100 transition-all duration-200 cursor-pointer active:scale-95"
+                      className="absolute right-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#dcecef] bg-white/90 text-[#3d6872] opacity-0 shadow-md transition-all duration-200 hover:bg-white hover:text-[#075b73] group-hover:opacity-100 active:scale-95 md:flex"
                       title="Next"
                       aria-label="Next media"
                     >
@@ -383,7 +383,7 @@ export function ProductGallery({
                             selectedImage === idx
                               ? "w-5 h-1.5 bg-white shadow-xs"
                               : "w-1.5 h-1.5 bg-white/50 hover:bg-white/80"
-                          } ${isVid ? "ring-1 ring-emerald-400" : ""}`}
+                          } ${isVid ? "ring-1 ring-[#19b7c8]" : ""}`}
                         />
                       );
                     })}
@@ -397,16 +397,16 @@ export function ProductGallery({
                     e.stopPropagation();
                     openViewer(selectedImage);
                   }}
-                  className="absolute right-3 top-3 z-10 p-2 sm:p-2.5 rounded-xl bg-white/90 hover:bg-white text-gray-700 hover:text-emerald-700 border border-gray-200/90 shadow-sm transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold hover:shadow-md active:scale-95"
+                  className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-xl border border-[#dcecef] bg-white/90 p-2 text-xs font-semibold text-[#3d6872] shadow-sm transition-all hover:bg-white hover:text-[#075b73] hover:shadow-md active:scale-95 sm:p-2.5"
                   title="Open full-screen viewer"
                 >
-                  <Maximize2 className="w-4 h-4 text-emerald-700" />
+                  <Maximize2 className="h-4 w-4 text-[#075b73]" />
                 
                 </button>
               </div>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-center p-8 bg-emerald-50/70 rounded-2xl border-2 border-dashed border-emerald-300">
-                <span className="font-extrabold text-2xl text-[#1a3c2e] leading-snug max-w-sm">
+              <div className="absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-dashed border-[#83d8e0] bg-[#e7f8fa]/70 p-8 text-center">
+                <span className="max-w-sm font-extrabold text-2xl leading-snug text-[#075b73]">
                   {title}
                 </span>
               </div>

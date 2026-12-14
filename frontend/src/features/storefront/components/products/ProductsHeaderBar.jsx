@@ -21,20 +21,20 @@ export function ProductsHeaderBar({
   const hasActiveFilters = Boolean(currentCategory || currentSearch || inStockOnly);
 
   return (
-    <div className="bg-white rounded-2xl p-5 border border-[#DCE8DF] shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#dcecef] bg-white p-5 shadow-[0_8px_24px_rgba(7,91,115,.05)]">
       {/* Active Results Count & Breadcrumb */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2B1C] tracking-tight">
+        <h1 className="text-lg font-black tracking-tight text-[#12313b] sm:text-xl">
           {title}
         </h1>
         <span className="text-slate-300">•</span>
-        <span className="text-[#5E7D67]">
-          Showing <strong className="text-[#0F2B1C]">{itemCount}</strong> items
+        <span className="text-[#78959b]">
+          Showing <strong className="text-[#12313b]">{itemCount}</strong> items
         </span>
         <span className="text-slate-300 hidden sm:inline">•</span>
-        <span className="text-[#5E7D67] hidden sm:inline">
+        <span className="hidden text-[#78959b] sm:inline">
           Prices in{" "}
-          <strong className="text-[#00875A]">
+          <strong className="text-[#075b73]">
             {country?.flag} {country?.currency} ({country?.symbol})
           </strong>
         </span>
@@ -43,7 +43,7 @@ export function ProductsHeaderBar({
         {hasActiveFilters && (
           <div className="flex items-center gap-1.5 ml-2">
             {currentCategory && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E6F4EA] text-[#00875A] font-semibold text-[11px]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f8fa] px-2.5 py-1 text-[11px] font-semibold text-[#075b73]">
                 <span>{activeCategoryName || "Category"}</span>
                 <button
                   onClick={onClearCategory}
@@ -56,7 +56,7 @@ export function ProductsHeaderBar({
             )}
 
             {currentSearch && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E6F4EA] text-[#00875A] font-semibold text-[11px]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f8fa] px-2.5 py-1 text-[11px] font-semibold text-[#075b73]">
                 <span>"{currentSearch}"</span>
                 <button
                   onClick={onClearSearch}
@@ -75,24 +75,24 @@ export function ProductsHeaderBar({
       {/* Controls: In Stock Toggle, Sort, Grid View Switcher */}
       <div className="flex items-center gap-3 ml-auto">
         {/* In Stock Toggle */}
-        <label className="flex items-center gap-2 text-xs font-semibold text-[#3D5648] cursor-pointer bg-[#F8FAF9] px-3 py-1.5 rounded-xl border border-[#DCE8DF] hover:bg-[#F2FAF5]">
+        <label className="flex cursor-pointer items-center gap-2 rounded-full border border-[#dcecef] bg-[#f8fdfd] px-3 py-1.5 text-xs font-semibold text-[#3d6872] hover:bg-[#e7f8fa]">
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(e) => setInStockOnly(e.target.checked)}
-            className="w-3.5 h-3.5 rounded text-[#00875A] focus:ring-[#00875A] cursor-pointer"
+            className="h-3.5 w-3.5 cursor-pointer rounded text-[#075b73] focus:ring-[#0b9db2]"
           />
           <span className="hidden sm:inline">In Stock Only</span>
           <span className="sm:hidden">In Stock</span>
         </label>
 
         {/* Sort Dropdown */}
-        <div className="flex items-center gap-1.5 bg-[#F8FAF9] border border-[#DCE8DF] rounded-xl px-3 py-1.5">
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#5E7D67]" />
+        <div className="flex items-center gap-1.5 rounded-full border border-[#dcecef] bg-[#f8fdfd] px-3 py-1.5">
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#78959b]" />
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="text-xs bg-transparent border-none text-[#0F2B1C] font-semibold focus:outline-none cursor-pointer"
+            className="cursor-pointer border-none bg-transparent text-xs font-semibold text-[#12313b] focus:outline-none"
           >
             <option value="popular">Most Popular</option>
             <option value="price-asc">Price: Low to High</option>
@@ -102,13 +102,13 @@ export function ProductsHeaderBar({
         </div>
 
         {/* Grid Layout Switcher (Desktop) */}
-        <div className="hidden sm:flex items-center gap-1 bg-[#F8FAF9] border border-[#DCE8DF] rounded-xl p-1">
+        <div className="hidden items-center gap-1 rounded-full border border-[#dcecef] bg-[#f8fdfd] p-1 sm:flex">
           <button
             onClick={() => setGridCols("standard")}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
               gridCols === "standard"
-                ? "bg-[#00875A] text-white"
-                : "text-[#5E7D67] hover:text-[#0F2B1C]"
+                ? "bg-[#075b73] text-white"
+                : "text-[#78959b] hover:text-[#12313b]"
             }`}
             title="3-Column View"
           >
@@ -118,8 +118,8 @@ export function ProductsHeaderBar({
             onClick={() => setGridCols("compact")}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
               gridCols === "compact"
-                ? "bg-[#00875A] text-white"
-                : "text-[#5E7D67] hover:text-[#0F2B1C]"
+                ? "bg-[#075b73] text-white"
+                : "text-[#78959b] hover:text-[#12313b]"
             }`}
             title="4-Column View"
           >

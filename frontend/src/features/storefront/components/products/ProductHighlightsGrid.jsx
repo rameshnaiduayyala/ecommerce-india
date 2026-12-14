@@ -47,9 +47,9 @@ export function ProductHighlightsGrid({ highlights = [] }) {
           return (
             <div
               key={idx}
-              className="bg-white rounded-2xl p-3.5 border border-gray-100 text-center flex flex-col items-center justify-center shadow-sm hover:shadow-md hover:border-[#006B3C]/30 hover:-translate-y-0.5 transition-all duration-200"
+              className="flex flex-col items-center justify-center rounded-2xl border border-[#dcecef] bg-white p-3.5 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#83d8e0] hover:shadow-md"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#EAF7F0] text-[#006B3C] flex items-center justify-center mb-2 shadow-sm">
+              <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#e7f8fa] text-[#075b73] shadow-sm">
                 <Icon className="w-4 h-4" />
               </div>
               <h4 className="text-[11px] font-bold text-gray-800">{item.label}</h4>

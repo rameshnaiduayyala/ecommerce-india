@@ -27,10 +27,10 @@ export function VariantSelector({
   return (
     <div className="pt-2 pb-1 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-gray-800">
-          Select Option / Size:
+        <span className="text-xs font-bold text-[#12313b]">
+          Choose your pack:
         </span>
-        <span className="text-[11px] font-semibold text-emerald-700">
+        <span className="text-[11px] font-semibold text-[#075b73]">
           {selectedVariantObj ? getVariantLabel(selectedVariantObj) : "Standard"}
         </span>
       </div>
@@ -49,8 +49,8 @@ export function VariantSelector({
               onClick={() => onSelectVariant(v.id)}
               className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer flex flex-col items-start gap-0.5 ${
                 isSelected
-                  ? "bg-emerald-50/80 border-[#003D2B] text-[#003D2B] ring-2 ring-[#003D2B]/20"
-                  : "bg-white border-gray-200 text-gray-700 hover:border-gray-400"
+                  ? "bg-[#e7f8fa] border-[#075b73] text-[#075b73] ring-2 ring-[#0b9db2]/20"
+                  : "bg-white border-[#dcecef] text-[#3d6872] hover:border-[#83d8e0]"
               }`}
             >
               <span>{getVariantLabel(v)}</span>

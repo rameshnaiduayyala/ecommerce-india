@@ -30,7 +30,7 @@ async function getHealthDetails() {
   const uptimeSeconds = process.uptime();
 
   return {
-    name: "Vanom E-Commerce API",
+    name: "Aha Konaseema E-Commerce API",
     version: "1.0.0",
     status: dbStatus === "connected" ? "UP" : "DEGRADED",
     environment: env.nodeEnv,
@@ -92,7 +92,7 @@ function renderHtmlDetails(data) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vanom E-Commerce API | System Details</title>
+  <title>Aha Konaseema E-Commerce API | System Details</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ function renderHtmlDetails(data) {
     </div>
 
     <div class="footer">
-      Vanom E-Commerce API &bull; ${new Date().getFullYear()} &bull; Last checked at ${new Date(data.timestamp).toLocaleTimeString()}
+      Aha Konaseema E-Commerce API &bull; ${new Date().getFullYear()} &bull; Last checked at ${new Date(data.timestamp).toLocaleTimeString()}
     </div>
   </div>
 </body>
@@ -396,9 +396,9 @@ export async function registerRootRoutes(fastify) {
 
     return {
       success: true,
-      message: "Vanom E-Commerce API is operational",
+      message: "Aha Konaseema E-Commerce API is operational",
       data: {
-        name: "Vanom E-Commerce API",
+        name: "Aha Konaseema E-Commerce API",
         version: "1.0.0",
         status: "UP",
         timestamp: new Date().toISOString()

@@ -19,7 +19,7 @@ export function StoreTrustBadges() {
             key={idx}
             className="flex items-center gap-3 p-3 bg-white rounded-xl border border-gray-100 shadow-2xs"
           >
-            <div className="w-10 h-10 rounded-full bg-[#EAF7F0] text-[#006B3C] flex items-center justify-center shrink-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f8fa] text-[#075b73]">
               <Icon className="w-5 h-5" />
             </div>
             <div>

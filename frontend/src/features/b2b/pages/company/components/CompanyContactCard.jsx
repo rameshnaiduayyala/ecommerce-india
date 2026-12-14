@@ -48,16 +48,16 @@ export function CompanyContactCard({ company }) {
             <Headset className="w-3.5 h-3.5" />
             <span>Wholesale Support Desk</span>
           </span>
-          <p className="text-sm font-bold text-emerald-950">Vanom B2B Operations</p>
+          <p className="text-sm font-bold text-emerald-950">Aha Konaseema B2B Operations</p>
 
           <div className="space-y-1.5 pt-1 text-emerald-900">
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-emerald-600" />
-              <span className="font-mono">b2b-support@vanom.com</span>
+              <span className="font-mono">business@ahakonaseema.in</span>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-emerald-600" />
-              <span className="font-mono">+1 (800) 555-VANOM</span>
+              <span className="font-mono">+91 79894 19864</span>
             </div>
           </div>
         </div>

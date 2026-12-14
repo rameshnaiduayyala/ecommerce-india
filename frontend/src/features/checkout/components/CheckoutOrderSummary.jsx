@@ -23,7 +23,7 @@ export function CheckoutOrderSummary({
   return (
     <div className="space-y-4 lg:sticky lg:top-24">
       {/* ── Price card ─────────────────────────────────────────── */}
-      <div className="p-6 rounded-2xl bg-white border border-border shadow-xs space-y-4">
+      <div className="space-y-4 rounded-[26px] border border-[#dcecef] bg-white p-6 shadow-[0_12px_32px_rgba(7,91,115,.07)]">
         <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
           Order Summary
         </h3>
@@ -106,7 +106,7 @@ export function CheckoutOrderSummary({
         {/* Grand total */}
         <div className="flex justify-between items-baseline pt-3 border-t border-border">
           <span className="text-sm font-bold text-gray-900">Total Payable</span>
-          <span className="text-2xl font-black text-[#185e3e]">
+          <span className="text-2xl font-black text-[#c84b42]">
             {formatPrice(grandTotal, country.currency, country.symbol)}
           </span>
         </div>
@@ -116,7 +116,7 @@ export function CheckoutOrderSummary({
           type="submit"
           variant="primary"
           size="lg"
-          className="w-full font-bold shadow-sm flex items-center justify-center gap-2"
+          className="w-full items-center justify-center gap-2 bg-[#075b73] font-bold shadow-sm hover:bg-[#0b9db2]"
           isLoading={loading}
           disabled={!canPlaceOrder || loading}
         >
@@ -133,14 +133,14 @@ export function CheckoutOrderSummary({
         )}
 
         <p className="text-[10px] text-gray-400 text-center leading-relaxed">
-          By placing your order you agree to Vanom's terms. Prices are validated server-side.
+          By placing your order you agree to Aha Konaseema's terms. Prices are validated securely.
         </p>
       </div>
 
       {/* ── Trust badges ────────────────────────────────────────── */}
-      <div className="p-4 rounded-2xl bg-white border border-border shadow-xs space-y-2.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#dcecef] bg-white p-4 shadow-sm">
         <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-          Vanom Buyer Guarantee
+          Aha Konaseema promise
         </h4>
         {[
           { icon: "🔒", text: "256-bit SSL encrypted checkout" },

@@ -24,14 +24,14 @@ export async function sendEmail({ to, subject, template, data = {} }) {
  * Auth: Welcome Email
  */
 export async function sendWelcomeEmail({ email, firstName }) {
-  const subject = "Welcome to Vanom!";
+  const subject = "Welcome to Aha Konaseema!";
   return sendEmail({
     to: email,
     subject,
     template: "auth/welcome.html",
     data: {
       firstName: firstName || "there",
-      preview: "Welcome to Vanom!",
+      preview: "Welcome to Aha Konaseema!",
     },
   });
 }
@@ -50,8 +50,8 @@ export async function sendVerificationEmail(emailOrPayload, tokenArg, optionsArg
   const { email, token, firstName, ...options } = normalizeAuthEmailArgs(emailOrPayload, tokenArg, optionsArg);
   const verifyUrl = `${(env.clientUrl || "http://localhost:5173").replace(/\/$/, "")}/verify-email?token=${encodeURIComponent(token)}`;
   const subject = options.isB2B
-    ? `Verify your Vanom Wholesale Account - ${options.businessName || "Business"}`
-    : "Verify your Vanom email";
+    ? `Verify your Aha Konaseema Wholesale Account - ${options.businessName || "Business"}`
+    : "Verify your Aha Konaseema email";
 
   return sendEmail({
     to: email,
@@ -60,7 +60,7 @@ export async function sendVerificationEmail(emailOrPayload, tokenArg, optionsArg
     data: {
       verifyUrl,
       firstName,
-      preview: options.isB2B ? "Verify your Vanom Wholesale account" : "Verify your Vanom account",
+    preview: options.isB2B ? "Verify your Aha Konaseema Wholesale account" : "Verify your Aha Konaseema account",
       ...options,
     },
   });
@@ -72,7 +72,7 @@ export async function sendVerificationEmail(emailOrPayload, tokenArg, optionsArg
 export async function sendPasswordResetEmail(emailOrPayload, tokenArg, optionsArg) {
   const { email, token, firstName, requestedFrom } = normalizeAuthEmailArgs(emailOrPayload, tokenArg, optionsArg);
   const resetUrl = `${(env.clientUrl || "http://localhost:5173").replace(/\/$/, "")}/reset-password?token=${encodeURIComponent(token)}`;
-  const subject = "Reset your Vanom password";
+  const subject = "Reset your Aha Konaseema password";
 
   return sendEmail({
     to: email,
@@ -84,7 +84,7 @@ export async function sendPasswordResetEmail(emailOrPayload, tokenArg, optionsAr
       resetUrl,
       requestedFrom,
       expiresInMinutes: env.passwordResetExpiresMinutes || 30,
-      preview: "Reset your Vanom password",
+      preview: "Reset your Aha Konaseema password",
     },
   });
 }
@@ -95,7 +95,7 @@ export const sendForgotPasswordEmail = sendPasswordResetEmail;
  * Users: Team Invitation
  */
 export async function sendInvitationEmail({ email, name, organizationName, role, inviteUrl, inviterName }) {
-  const subject = `You have been invited to join ${organizationName} on Vanom`;
+  const subject = `You have been invited to join ${organizationName} on Aha Konaseema`;
 
   return sendEmail({
     to: email,
@@ -151,7 +151,7 @@ export async function sendOrderShippedEmail({ email, orderId, trackingUrl }) {
  * Contact: Inquiries (Admin + Customer Acknowledgement)
  */
 export async function sendContactNotificationEmails({ name, email, phone, subject, message, store = null }) {
-  const storeName = store?.storeName || "Vanom";
+  const storeName = store?.storeName || "Aha Konaseema";
   const adminEmail = store?.supportEmail || store?.email || env.emailFrom || "support@vanom.com";
   const adminPortalUrl = `${(env.clientUrl || "http://localhost:5173").replace(/\/$/, "")}/admin/messages`;
 
@@ -215,7 +215,7 @@ export async function sendOrderBookedEmail({ email, firstName, order, isBulk = f
   const orderUrl = getClientOrderUrl(order.id, isBulk);
   const subject = isBulk
     ? `Wholesale Order #${orderNumber} Placed (Payment Pending)`
-    : `Your Vanom Order #${orderNumber} is Placed (Payment Pending)`;
+    : `Your Aha Konaseema Order #${orderNumber} is Placed (Payment Pending)`;
 
   return sendEmail({
     to: email,

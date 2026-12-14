@@ -5,13 +5,13 @@ import { env } from "./env.js";
  * If an order or tenant does not provide custom entity details, this configuration is used.
  */
 export const defaultCompanyConfig = {
-  legalName: process.env.COMPANY_LEGAL_NAME || "VANOM Global Supply Chain & Commerce Ltd.",
-  brandName: process.env.COMPANY_BRAND_NAME || "VANOM",
+  legalName: process.env.COMPANY_LEGAL_NAME || "Aha Konaseema Foods & Commerce",
+  brandName: process.env.COMPANY_BRAND_NAME || "Aha Konaseema",
   tagline: process.env.COMPANY_TAGLINE || "Global Wholesale & Commercial Enterprise Commerce",
   address: process.env.COMPANY_ADDRESS || "100 World Trade Center Blvd, Suite 400, New York, NY 10007, USA",
-  phone: process.env.COMPANY_PHONE || "+1 (800) 555-VANOM  •  +91 7989419864",
-  email: process.env.COMPANY_EMAIL || "corporate.billing@vanom-global.com",
-  website: process.env.COMPANY_WEBSITE || "https://vanom-commerce.com",
+  phone: process.env.COMPANY_PHONE || "+91 7989419864",
+  email: process.env.COMPANY_EMAIL || "orders@ahakonaseema.in",
+  website: process.env.COMPANY_WEBSITE || "https://ahakonaseema.in",
   taxIds: process.env.COMPANY_TAX_IDS || "GSTIN: 36AABCV9842K1Z5",
   logoUrl: process.env.COMPANY_LOGO_URL || null,
   currencyCode: "INR"
