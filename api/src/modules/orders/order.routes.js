@@ -53,7 +53,6 @@ export async function orderRoutes(fastify) {
         required: ["shippingAddress"],
         additionalProperties: true,
         properties: {
-          countryId: { type: "string" },
           currencyCode: { type: "string" },
           shippingAddress: addressSchema,
           billingAddress: addressSchema,
@@ -103,7 +102,6 @@ export async function orderRoutes(fastify) {
         required: ["shippingAddress"],
         additionalProperties: true,
         properties: {
-          countryId: { type: "string" },
           currencyCode: { type: "string" },
           shippingAddress: addressSchema,
           billingAddress: addressSchema,

@@ -61,8 +61,7 @@ async function main() {
   await safeDelete(prisma.user.updateMany({
     data: {
       bulkBusinessId: null,
-      organizationId: null,
-      countryId: null
+      organizationId: null
     }
   }));
 
@@ -103,7 +102,6 @@ async function main() {
   await safeDelete(prisma.bulkProduct.deleteMany({}));
   await safeDelete(prisma.bulkBusiness.deleteMany({}));
 
-  await safeDelete(prisma.bannerCountry.deleteMany({}));
   await safeDelete(prisma.banner.deleteMany({}));
   await safeDelete(prisma.coupon.deleteMany({}));
   await safeDelete(prisma.category.deleteMany({}));
@@ -116,8 +114,6 @@ async function main() {
   await safeDelete(prisma.emailVerificationToken.deleteMany({}));
   await safeDelete(prisma.user.deleteMany({}));
   await safeDelete(prisma.organization.deleteMany({}));
-  await safeDelete(prisma.country.deleteMany({}));
-  await safeDelete(prisma.currency.deleteMany({}));
 
   console.log("✅ Database completely sanitized. Zero residual application records.");
 
@@ -125,20 +121,8 @@ async function main() {
   console.log("🌱 2. SEEDING PRODUCTION-LIKE CLEAN DEMO DATASET");
   console.log("========================================================");
 
-  // ── A. Currency & Country (India Only - 1 Country, 1 Price) ──────────────
-  console.log("📍 Seeding Currency (INR · ₹) & Country (India · IN)...");
-  const inr = await prisma.currency.create({
-    data: { code: "INR", name: "Indian Rupee", symbol: "₹" }
-  });
-
-  const inCountry = await prisma.country.create({
-    data: { code: "IN", name: "India", currencyId: inr.id }
-  });
-
-  // Optional legacy currencies for migration compatibility
-  const usd = inr;
-  const caCountry = inCountry;
-  const usCountry = inCountry;
+  // ── A. India-only commerce constants ─────────────────────────────────────
+  console.log("📍 India-only commerce: IN · INR · ₹");
 
   // ── B. Multi-Tenant Root Organization ──────────────────────────────────
   console.log("🏢 Seeding Root Organization (Aha Konaseema India)...");
@@ -257,7 +241,6 @@ async function main() {
       role: "SUPERADMIN",
       isActive: true,
       emailVerifiedAt: new Date(),
-      countryId: usCountry.id,
       organizationId: org.id
     }
   });
@@ -272,7 +255,6 @@ async function main() {
       role: "USER",
       isActive: true,
       emailVerifiedAt: new Date(),
-      countryId: usCountry.id,
       organizationId: org.id
     }
   });
@@ -287,7 +269,6 @@ async function main() {
       role: "B2B_USER",
       isActive: true,
       emailVerifiedAt: new Date(),
-      countryId: usCountry.id,
       organizationId: org.id,
       bulkBusinessId: b2bBusiness.id
     }
@@ -410,10 +391,8 @@ async function main() {
   const b2cCount = await prisma.user.count({ where: { role: "USER" } });
   const b2bCount = await prisma.user.count({ where: { role: "B2B_USER" } });
   const warehouseCount = await prisma.warehouse.count();
-  const countryCount = await prisma.country.count();
   const businessCount = await prisma.bulkBusiness.count();
 
-  const countries = await prisma.country.findMany({ select: { code: true, name: true } });
   const warehouse = await prisma.warehouse.findFirst({ select: { name: true, country: true, code: true } });
   const b2bUserCheck = await prisma.user.findUnique({
     where: { id: b2bUser.id },
@@ -429,7 +408,7 @@ async function main() {
   console.log(`• B2B Users           : ${b2bCount} (Expected: 1)`);
   console.log(`• Warehouses          : ${warehouseCount} (Expected: 1 - "${warehouse?.name}")`);
   console.log(`• Businesses (B2B)    : ${businessCount} (Expected: 1)`);
-  console.log(`• Countries           : ${countryCount} (${countries.map(c => c.code).join(", ")})`);
+  console.log("• Country / Currency  : India (IN) / INR (₹) — fixed");
   console.log(`• Categories          : ${categoryCount} (${parentCategoryCount} parents + subcategories)`);
 
   if (totalUsers !== 3) throw new Error(`Validation failed: Expected 3 users, got ${totalUsers}`);
@@ -448,7 +427,7 @@ async function main() {
   console.log("🏢 Organization : Aha Konaseema India (AHA-IN)");
   console.log("🏭 Warehouse    : Central India Fulfilment Hub (WH-IN-01 - Mumbai, MH)");
   console.log("💼 B2B Business : Demo India Wholesale Pvt Ltd (IN)");
-  console.log("🌎 Country      : India (IN) - 1 Country 1 Price (INR)");
+  console.log("🌎 Market        : India (IN) - INR (₹) only");
   console.log("--------------------------------------------------------");
   console.log("👥 3 DEMO ACCOUNTS CREATED:");
   console.log(`  1. SUPERADMIN : ${SUPERADMIN_EMAIL}`);

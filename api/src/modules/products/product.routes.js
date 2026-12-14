@@ -46,14 +46,6 @@ const productBodySchema = {
   properties: productProperties
 };
 
-const countryProperties = {
-  countryId: { type: "string", minLength: 1 },
-  isAvailable: { type: "boolean" },
-  oldPrice: { type: ["number", "string", "null"], minimum: 0 },
-  stock: { type: "integer", minimum: 0 },
-  price: { type: ["number", "string", "null"] }
-};
-
 const imageProperties = {
   url: { type: "string", minLength: 1 },
   fileId: { type: ["string", "null"] },
@@ -72,10 +64,8 @@ const variantProperties = {
   width: { type: ["number", "string", "null"] },
   height: { type: ["number", "string", "null"] },
   dimensionUnit: { type: ["string", "null"] },
-  countries: { type: "array", items: { type: "object", additionalProperties: false, properties: countryProperties } }
 };
 
-productProperties.countries = { type: "array", items: { type: "object", additionalProperties: false, properties: countryProperties } };
 productProperties.images = {
   type: "array",
   items: {
@@ -149,8 +139,7 @@ export async function productRoutes(fastify) {
           q: { type: "string" },
           search: { type: "string" },
           categoryId: { type: "string" },
-          limit: { type: "integer", minimum: 1, maximum: 20 },
-          country: { type: "string" }
+          limit: { type: "integer", minimum: 1, maximum: 20 }
         }
       }
     }

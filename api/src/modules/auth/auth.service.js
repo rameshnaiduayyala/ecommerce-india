@@ -7,10 +7,7 @@ import { sendPasswordResetEmail, sendVerificationEmail } from "../../common/util
 import { HTTP_STATUS } from "../../constants/http-status.js";
 import { MESSAGES } from "../../constants/messages.js";
 
-const userInclude = {
-  country: { include: { currency: true } },
-  bulkBusiness: { include: { addresses: true } }
-};
+const userInclude = { bulkBusiness: { include: { addresses: true } } };
 
 function publicUser(user) {
   const { passwordHash, ...safeUser } = user;
@@ -39,7 +36,6 @@ export async function register(input) {
           passwordHash,
           firstName: input.firstName ?? null,
           lastName: input.lastName ?? null,
-          countryId: input.countryId ?? null
         },
         include: userInclude
       });

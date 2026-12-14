@@ -63,10 +63,7 @@ async function getHealthDetails() {
         { name: "Orders", path: "/api/v1/orders" },
         { name: "Users", path: "/api/v1/users" },
         { name: "Reviews", path: "/api/v1/reviews" },
-        { name: "Pricing", path: "/api/v1/pricing" },
         { name: "Coupons", path: "/api/v1/coupons" },
-        { name: "Currencies", path: "/api/v1/currencies" },
-        { name: "Countries", path: "/api/v1/countries" },
         { name: "Bulk Orders", path: "/api/v1/bulk" },
         { name: "Admin", path: "/api/v1/admin" }
       ]

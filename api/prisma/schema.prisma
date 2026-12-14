@@ -120,12 +120,8 @@ model User {
   role     UserRole @default(USER)
   emailVerifiedAt DateTime?
 
-  countryId String?
-
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  country Country? @relation(fields: [countryId], references: [id])
 
   bulkBusinessId String?
   bulkBusiness   BulkBusiness? @relation(fields: [bulkBusinessId], references: [id], onDelete: SetNull)
@@ -143,7 +139,6 @@ model User {
   inventoryTransfers    InventoryTransfer[]
   auditLogs             AuditLog[]
 
-  @@index([countryId])
   @@index([bulkBusinessId])
   @@index([organizationId])
   @@index([isActive])
@@ -175,45 +170,6 @@ model EmailVerificationToken {
 
   @@index([userId])
   @@index([expiresAt])
-}
-
-
-// ============================================================
-// COUNTRY
-// ============================================================
-
-model Country {
-  id   String @id @default(cuid())
-  code String @unique
-  name String
-
-  currencyId String
-
-  currency Currency @relation(fields: [currencyId], references: [id])
-
-  users User[]
-
-  bannerCountries         BannerCountry[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-
-// ============================================================
-// CURRENCY
-// ============================================================
-
-model Currency {
-  id     String @id @default(cuid())
-  code   String @unique
-  name   String
-  symbol String
-
-  countries Country[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
 
 
@@ -810,8 +766,6 @@ model Banner {
 
   isActive Boolean @default(true)
 
-  countries BannerCountry[]
-
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -819,34 +773,6 @@ model Banner {
   @@index([sortOrder])
 }
 
-
-// ============================================================
-// BANNER COUNTRY
-// ============================================================
-//
-// Example:
-//
-// Banner 1
-//
-// USA     -> visible
-// Canada  -> visible
-// India   -> not configured
-// ============================================================
-
-model BannerCountry {
-  id String @id @default(cuid())
-
-  bannerId String
-
-  countryId String
-
-  banner Banner @relation(fields: [bannerId], references: [id], onDelete: Cascade)
-
-  country Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
-
-  @@unique([bannerId, countryId])
-  @@index([countryId])
-}
 
 // ============================================================
 // BULK / B2B DOMAIN (intentionally independent of public commerce tables)

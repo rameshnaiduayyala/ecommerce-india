@@ -6,10 +6,7 @@ import { categoryRoutes } from "../modules/categories/category.routes.js";
 import { brandRoutes } from "../modules/brands/brand.routes.js";
 import { cartRoutes } from "../modules/carts/cart.routes.js";
 import { orderRoutes } from "../modules/orders/order.routes.js";
-import { currencyRoutes } from "../modules/currencies/currency.routes.js";
-import { countryRoutes } from "../modules/countries/country.routes.js";
 import { couponRoutes } from "../modules/coupons/coupon.routes.js";
-import { pricingRoutes } from "../modules/pricing/pricing.routes.js";
 import { reviewRoutes } from "../modules/reviews/review.routes.js";
 import { bulkRoutes } from "../modules/bulk/routes/index.js";
 import { adminRoutes } from "../modules/admin/admin.routes.js";
@@ -72,10 +69,7 @@ export async function registerRoutes(fastify) {
   await fastify.register(orderRoutes, {
     prefix: "/api/v1"
   });
-  await fastify.register(currencyRoutes, { prefix: "/api/v1" });
-  await fastify.register(countryRoutes, { prefix: "/api/v1" });
   await fastify.register(couponRoutes, { prefix: "/api/v1" });
-  await fastify.register(pricingRoutes, { prefix: "/api/v1" });
   await fastify.register(reviewRoutes, { prefix: "/api/v1" });
   await fastify.register(bulkRoutes, { prefix: "/api/v1" });
   await fastify.register(adminRoutes, { prefix: "/api/v1" });

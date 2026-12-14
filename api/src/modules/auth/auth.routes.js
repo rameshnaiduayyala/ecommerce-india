@@ -17,7 +17,6 @@ export async function authRoutes(fastify) {
           ...credentials,
           firstName: { type: ["string", "null"], maxLength: 100 },
           lastName: { type: ["string", "null"], maxLength: 100 },
-          countryId: { type: ["string", "null"], minLength: 1 }
         }
       }
     }

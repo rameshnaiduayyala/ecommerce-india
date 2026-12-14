@@ -24,24 +24,24 @@ export function LoginPage() {
   } = useLoginForm();
 
   return (
-    <div className="relative min-h-[92vh] flex items-center justify-center px-4 py-10 overflow-hidden">
-      {/* ── Background Image Layer (Natural Colors, Subtle Botanical Backdrop) ── */}
+    <div className="relative min-h-[92vh] flex items-center justify-center bg-[#e7f8fa] px-4 py-10 overflow-hidden">
+      {/* ── Aha Konaseema logo backdrop ── */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/vanom-login-bg.webp')" }}
+        className="pointer-events-none absolute inset-0 bg-[length:520px_auto] bg-[right_10%_center] bg-no-repeat opacity-20"
+        style={{ backgroundImage: "url('/aha-konaseema-logo.png')" }}
       />
-      {/* ── Seamless Multi-Stop Dark-Green Gradient & Vignette ── */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06140b]/70 via-[#07190e]/80 to-[#040d07]/90" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(25,183,200,.3),transparent_35%),linear-gradient(135deg,#075b73_0%,#06475a_55%,#043242_100%)] opacity-95" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_80%,rgba(243,181,27,.22),transparent_24%)]" />
 
       <SEO
-        title="Sign In | Vanom"
-        description="Sign in to your Vanom account to access your orders, wholesale quotes, and account dashboard."
+        title="Sign In | Aha Konaseema"
+        description="Sign in to your Aha Konaseema account to manage sweets, orders, and wholesale purchases."
         noindex={true}
       />
       <div className="relative z-10 max-w-md w-full space-y-5">
         {/* Header */}
         <AuthHeader
-          subtitle="Access your global retail orders, procurement quotes & enterprise account"
+          subtitle="Access your orders, festive gifting, and wholesale account"
         />
 
         {/* Login Form Card */}

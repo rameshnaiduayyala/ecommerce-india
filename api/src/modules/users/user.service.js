@@ -12,9 +12,6 @@ function tokenHash(token) {
 }
 
 const userInclude = {
-  country: {
-    include: { currency: true }
-  },
   bulkBusiness: true,
   _count: {
     select: {
@@ -84,7 +81,6 @@ export async function createUser(input) {
           imageUrl: input.imageUrl ?? null,
           isActive: input.isActive ?? true,
           role: determinedRole,
-          countryId: input.countryId ?? null,
           bulkBusinessId: bulkBusinessId
         },
         include: userInclude
@@ -126,7 +122,7 @@ export async function createUser(input) {
   }
 }
 
-export async function listUsers({ page, limit, skip, search, isActive, countryId }) {
+export async function listUsers({ page, limit, skip, search, isActive }) {
   const where = {
     ...(search ? {
       OR: [
@@ -136,7 +132,6 @@ export async function listUsers({ page, limit, skip, search, isActive, countryId
       ]
     } : {}),
     ...(isActive !== undefined ? { isActive } : {}),
-    ...(countryId ? { countryId } : {})
   };
 
   const [items, total] = await prisma.$transaction([
@@ -175,7 +170,6 @@ export async function updateUser(id, input) {
           ...(input.imageUrl !== undefined && { imageUrl: input.imageUrl }),
           ...(input.isActive !== undefined && { isActive: input.isActive }),
           ...(input.role !== undefined && { role: input.role }),
-          ...(input.countryId !== undefined && { countryId: input.countryId })
         }
       });
 

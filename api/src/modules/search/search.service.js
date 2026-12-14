@@ -15,18 +15,6 @@ export async function searchCatalog({
   const contains = `%${trimmed}%`;
   const prefix = `${trimmed}%`;
 
-  const country = await prisma.country.findFirst({
-    where: {
-      OR: [
-        { code: countryCode.toUpperCase() },
-        { id: countryCode }
-      ]
-    },
-    include: { currency: true }
-  });
-
-  const countryId = country?.id || null;
-
   const products = await prisma.$queryRaw`
     SELECT 
       p.id,
@@ -149,8 +137,8 @@ export async function searchCatalog({
       price,
       originalPrice: originalPrice > price ? originalPrice : null,
       discount,
-      currency: country?.currency?.code || "INR",
-      symbol: country?.currency?.symbol || "₹",
+      currency: "INR",
+      symbol: "₹",
       stock,
       inStock: stock > 0,
       imageUrl: p.imageUrl || null,

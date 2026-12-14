@@ -18,7 +18,6 @@ const userProperties = {
   imageUrl: { type: ["string", "null"], maxLength: 2000 },
   isActive: { type: "boolean" },
   role: { type: "string", enum: ["USER", "B2B_USER", "SUPERADMIN"] },
-  countryId: { type: ["string", "null"], minLength: 1 },
   businessId: { type: ["string", "null"], minLength: 1 },
   businessName: { type: ["string", "null"], maxLength: 200 },
   business: { type: ["object", "null"] }
@@ -52,7 +51,6 @@ export async function userRoutes(fastify) {
           limit: { type: "integer", minimum: 1, maximum: 100, default: 20 },
           search: { type: "string" },
           isActive: { type: "boolean" },
-          countryId: { type: "string", minLength: 1 }
         }
       }
     },

@@ -111,19 +111,8 @@ export async function createOrder(userId, {
     throw new AppError("Financial values cannot be negative", HTTP_STATUS.BAD_REQUEST, "INVALID_FINANCIAL_INPUT");
   }
 
-  // Resolve country by ID or code
-  const targetCountry = await prisma.country.findFirst({
-    where: {
-      OR: [
-        { id: countryId },
-        { code: countryId?.toUpperCase?.() || "" },
-        ...(shippingAddress.countryCode ? [{ code: shippingAddress.countryCode.toUpperCase() }] : [])
-      ]
-    }
-  });
-
-  const resolvedCountryId = targetCountry?.id || countryId;
-  const resolvedCurrencyCode = currencyCode || "INR";
+  const resolvedCountryCode = "IN";
+  const resolvedCurrencyCode = "INR";
 
   const billing = billingAddress ?? shippingAddress;
   const addressData = (address, type) => ({
@@ -135,7 +124,7 @@ export async function createOrder(userId, {
     city: address.city,
     state: address.state ?? null,
     postalCode: address.postalCode,
-    countryCode: address.countryCode || targetCountry?.code || "IN"
+    countryCode: resolvedCountryCode
   });
 
   const result = await prisma.$transaction(async (tx) => {

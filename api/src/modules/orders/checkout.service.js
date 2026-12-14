@@ -58,19 +58,8 @@ export async function processCheckout({
     );
   }
 
-  // Resolve target country & currency
-  const targetCountry = await prisma.country.findFirst({
-    where: {
-      OR: [
-        ...(countryId ? [{ id: countryId }, { code: countryId.toUpperCase() }] : []),
-        ...(shippingAddress.countryCode ? [{ code: shippingAddress.countryCode.toUpperCase() }] : [])
-      ]
-    }
-  });
-
-  const resolvedCountryId = targetCountry?.id || countryId;
-  const resolvedCountryCode = (targetCountry?.code || shippingAddress.countryCode || "IN").toUpperCase();
-  const resolvedCurrency = (currencyCode || "INR").toUpperCase();
+  const resolvedCountryCode = "IN";
+  const resolvedCurrency = "INR";
 
   const billing = billingAddress || shippingAddress;
 
@@ -83,7 +72,7 @@ export async function processCheckout({
     city: addr.city || "City",
     state: addr.state || null,
     postalCode: addr.postalCode,
-    countryCode: addr.countryCode || resolvedCountryCode
+    countryCode: resolvedCountryCode
   });
 
   // ── 3. Validate Cart & Load Products / Prices from Database ───────────────

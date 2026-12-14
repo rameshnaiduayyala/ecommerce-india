@@ -52,7 +52,6 @@ export async function list(request, reply) {
     ...pagination,
     search: request.query.search,
     isActive: request.query.isActive,
-    countryId: request.query.countryId
   });
   return sendSuccess(reply, {
     message: MESSAGES.USERS_FETCHED,

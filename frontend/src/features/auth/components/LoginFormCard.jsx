@@ -20,7 +20,7 @@ const QUICK_ACCOUNTS = [
   {
     role: "CUSTOMER",
     name: "Customer",
-    email: "customer@vanom.com",
+    email: "ananya@ahakonaseema.in",
     password: "Customer@123456",
     icon: User,
     badge: "B2C Retail",
@@ -29,7 +29,7 @@ const QUICK_ACCOUNTS = [
   {
     role: "B2B",
     name: "Wholesale Company",
-    email: "wholesale@demousawholesale.com",
+    email: "ravi@ahakonaseema.in",
     password: "Wholesale@123456",
     icon: Building2,
     badge: "B2B Commercial",
@@ -38,7 +38,7 @@ const QUICK_ACCOUNTS = [
   {
     role: "ADMIN",
     name: "Superadmin Portal",
-    email: "admin@vanom.com",
+    email: "admin@ahakonaseema.in",
     password: "Admin@123456",
     icon: ShieldCheck,
     badge: "Operations",
