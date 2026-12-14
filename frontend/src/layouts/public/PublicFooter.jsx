@@ -19,12 +19,12 @@ export function PublicFooter() {
     fetchPublicStore();
   }, [fetchPublicStore]);
 
-  const storeName = store?.storeName || "Vanom";
-  const storeTagline = store?.storeTagline || "Pure • Sustainable • Global";
+  const storeName = store?.storeName || "Aha Konaseema";
+  const storeTagline = store?.storeTagline || "Organic foods • Traditional flavours";
   const storeDescription =
     store?.description ||
-    "Founded with a mission to bring conscious wellness and natural living directly to your doorstep. We partner exclusively with certified ethical makers and artisanal cultivators across India to deliver non-toxic, eco-friendly lifestyle products worldwide.";
-  const logoUrl = store?.logoUrl || "/logo.png";
+    "Authentic Konaseema sweets, Putharekulu, savouries and traditional flavours, made with care and delivered fresh across India.";
+  const logoUrl = store?.logoUrl || "/aha-konaseema-logo.png";
   const legalName = store?.legalName || storeName || VANOM_COMPANY_DETAILS.legalName;
 
   const socialLinks = [
@@ -36,13 +36,13 @@ export function PublicFooter() {
   ].filter((s) => s.href);
 
   return (
-    <footer className="relative bg-[#246B52] text-white border-t border-[rgb(60,170,130)] mt-auto select-none overflow-hidden">
+    <footer className="relative bg-[#075B73] text-white border-t border-[#19B7C8]/40 mt-auto select-none overflow-hidden">
       {/* ── Background Image Layer ── */}
       <div
         className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/vanom-footer-bg.webp')" }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#246B52]/80 via-[#246B52]/70 to-[#1B5641]/85" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#075B73]/90 via-[#075B73]/80 to-[#06475A]/95" />
 
       <div className="relative z-10">
         {/* ── 1. Brand Strip ── */}
@@ -65,10 +65,10 @@ export function PublicFooter() {
             {/* Right: metrics grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 shrink-0 w-full lg:w-auto">
               {[
-                { value: "100%", label: "Ethically Sourced" },
-                { value: "30+", label: "Countries Served" },
-                { value: "50k+", label: "Happy Families" },
-                { value: "0%", label: "Harmful Toxins" },
+                { value: "100%", label: "Made in India" },
+                { value: "Fresh", label: "Small-batch packed" },
+                { value: "Pan-India", label: "Delivery" },
+                { value: "Since", label: "Generations of recipes" },
               ].map((m) => (
                 <div key={m.label} className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[110px]">
                   <div className="text-xl font-black text-[#F9BC15] leading-none">{m.value}</div>
@@ -90,15 +90,13 @@ export function PublicFooter() {
               <img
                 src={logoUrl}
                 alt={storeName}
-                className="h-14 w-auto object-contain brightness-0 invert"
+                className="w-[240px] h-auto max-w-none rounded-xl bg-white/90 p-1 object-contain"
                 onError={(e) => {
                   e.target.style.display = "none";
                   e.target.nextSibling.style.display = "block";
                 }}
               />
-              <span className="hidden text-2xl font-black text-white tracking-tight font-serif">
-                {storeName}<span className="text-[#F9BC15]">™</span>
-              </span>
+              <span className="hidden text-2xl font-black tracking-[-.04em] text-white">{storeName}</span>
             </Link>
 
             {socialLinks.length > 0 && (
@@ -209,27 +207,22 @@ export function PublicFooter() {
       </div>
 
       {/* ── 3. Bottom Bar ── */}
-      <div className="relative z-10 border-t border-white/10 bg-[#1B5641]/95 backdrop-blur-xs">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/60">
+      <div className="relative z-10 border-t border-[#19B7C8]/25 bg-[#06475A]/95 backdrop-blur-xs">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#BDECF0]/75">
           <span>© {currentYear} {legalName}. All rights reserved.</span>
 
           <div className="flex items-center gap-3 sm:gap-5 flex-wrap justify-center sm:justify-end">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <span className="text-white/20">|</span>
-            <Link to="/terms-conditions" className="hover:text-white transition-colors">Terms & Conditions</Link>
-            <span className="text-white/20">|</span>
-            <Link to="/cookie-policy" className="hover:text-white transition-colors">Cookie Policy</Link>
-            <span className="text-white/20">|</span>
-            <span>
-              designed & developed by{" "}
-              <a
-                href="https://raphaedgeai.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-white hover:text-[#F9BC15] transition-colors"
-              >
-                RaphaEdge AI
-              </a>
+            <Link to="/privacy-policy" className="hover:text-[#F3B51B] transition-colors">Privacy Policy</Link>
+            <span className="text-[#19B7C8]/40">|</span>
+            <Link to="/terms-conditions" className="hover:text-[#F3B51B] transition-colors">Terms & Conditions</Link>
+            <span className="text-[#19B7C8]/40">|</span>
+            <Link to="/cookie-policy" className="hover:text-[#F3B51B] transition-colors">Cookie Policy</Link>
+            <span className="text-[#19B7C8]/40">|</span>
+            <span className="text-[#BDECF0]">
+              Developed by{" "}
+              <span className="font-bold text-[#F3B51B]">
+                Ramesh Ayyala
+              </span>
             </span>
           </div>
         </div>

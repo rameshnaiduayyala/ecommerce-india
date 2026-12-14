@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { hashPassword } from "../src/common/utils/password.js";
 import { seedCategories } from "./seed-categories.js";
@@ -140,12 +141,12 @@ async function main() {
   const usCountry = inCountry;
 
   // ── B. Multi-Tenant Root Organization ──────────────────────────────────
-  console.log("🏢 Seeding Root Organization (Vanom India Enterprise)...");
+  console.log("🏢 Seeding Root Organization (Aha Konaseema India)...");
   const org = await prisma.organization.create({
     data: {
-      name: "Vanom India Enterprise",
-      slug: "vanom-india",
-      code: "VANOM-IN",
+      name: "Aha Konaseema India",
+      slug: "aha-konaseema-india",
+      code: "AHA-IN",
       isActive: true
     }
   });
@@ -162,8 +163,8 @@ async function main() {
       state: "MH",
       postalCode: "400001",
       address: "Plot 42, Logistics Park, Kurla West",
-      phone: "+91 22 5550 0150",
-      email: "warehouse-mumbai@vanom.com",
+      phone: "+91 40 5550 0150",
+      email: "warehouse@ahakonaseema.in",
       isDefault: true,
       isActive: true
     }
@@ -173,45 +174,46 @@ async function main() {
   console.log("🏷️  Seeding Brand, Store Settings & Categories...");
   const brand = await prisma.brand.create({
     data: {
-      name: "Vanom Organics",
-      slug: "vanom-organics",
+      name: "Aha Konaseema",
+      slug: "aha-konaseema",
       isActive: true
     }
   });
 
   await seedCategories();
-  const category = (await prisma.category.findFirst({ where: { slug: "spices-masalas" } }))
-    || (await prisma.category.findFirst({ where: { slug: "staples-pantry" } }))
+  const category = (await prisma.category.findFirst({ where: { slug: "putharekulu" } }))
+    || (await prisma.category.findFirst({ where: { slug: "traditional-sweets" } }))
     || (await prisma.category.findFirst());
 
   await prisma.storeSetting.create({
     data: {
-      storeName: "Vanom Organics",
-      invoicePrefix: "VANOM",
+      storeName: "Aha Konaseema",
+      storeTagline: "Organic foods • Traditional flavours",
+      invoicePrefix: "AHA",
       defaultCurrency: "INR",
-      supportEmail: "support@vanom.com",
-      legalName: "Vanom Organics India Pvt Ltd",
-      addressLine1: "Plot 42, Logistics Park, Kurla West",
-      city: "Mumbai",
-      state: "MH",
-      postalCode: "400001",
+      supportEmail: "hello@ahakonaseema.in",
+      legalName: "Aha Konaseema Foods India Pvt Ltd",
+      addressLine1: "12 Mithai Street, Jubilee Hills",
+      city: "Hyderabad",
+      state: "TS",
+      postalCode: "500033",
       country: "India",
       taxRatePercentage: 0
     }
   });
 
   // ── E. Exactly ONE B2B Company ─────────────────────────────────────────
-  console.log("💼 Seeding exactly 1 B2B Business (Demo India Wholesale Pvt Ltd)...");
+  console.log("💼 Seeding exactly 1 B2B Business (Aha Konaseema Celebrations Pvt Ltd)...");
   const b2bBusiness = await prisma.bulkBusiness.create({
     data: {
-      businessName: "Demo India Wholesale Pvt Ltd",
-      businessEmail: "purchasing@demoinwholesale.com",
+      businessName: "Aha Konaseema Celebrations Pvt Ltd",
+      businessEmail: "orders@ahakonaseema.in",
       businessPhone: "+91 98765 43210",
-      registrationNumber: "U01100MH2024PTC123456",
-      taxRegistrationNumber: "27AABCV1234F1Z5",
+      registrationNumber: "U15400TS2026PTC123456",
+      taxRegistrationNumber: "36AABCM1234F1Z5",
       countryCode: "IN",
-      address: "Andheri East, Commercial Hub, Mumbai, Maharashtra 400069",
-      contactPersonName: "Rajesh Sharma",
+      address: "Jubilee Hills, Hyderabad, Telangana 500033",
+      contactPersonName: "Ravi Kumar",
       status: "APPROVED",
       approvedAt: new Date(),
       approvedBy: "SUPERADMIN"
@@ -222,12 +224,12 @@ async function main() {
     data: {
       businessId: b2bBusiness.id,
       label: "Central Warehouse",
-      contactName: "Rajesh Sharma",
+      contactName: "Ravi Kumar",
       phone: "+91 98765 43210",
-      addressLine1: "Plot 12, MIDC Industrial Area, Andheri East",
-      city: "Mumbai",
-      state: "MH",
-      postalCode: "400069",
+      addressLine1: "12 Mithai Street, Jubilee Hills",
+      city: "Hyderabad",
+      state: "TS",
+      postalCode: "500033",
       countryCode: "IN",
       isDefault: true
     }
@@ -236,13 +238,13 @@ async function main() {
   // ── F. Exactly 3 Users (Credentials from ENV with safe development defaults) ───
   console.log("👥 Seeding exactly 3 Users (SUPERADMIN, B2C Customer, B2B Admin)...");
 
-  const SUPERADMIN_EMAIL = process.env.SEED_SUPERADMIN_EMAIL || "admin@vanom.com";
+  const SUPERADMIN_EMAIL = process.env.SEED_SUPERADMIN_EMAIL || "admin@ahakonaseema.in";
   const SUPERADMIN_PASSWORD = process.env.SEED_SUPERADMIN_PASSWORD || "Admin@123456";
 
-  const B2C_EMAIL = process.env.SEED_B2C_EMAIL || "customer@vanom.com";
+  const B2C_EMAIL = process.env.SEED_B2C_EMAIL || "ananya@ahakonaseema.in";
   const B2C_PASSWORD = process.env.SEED_B2C_PASSWORD || "Customer@123456";
 
-  const B2B_EMAIL = process.env.SEED_B2B_EMAIL || "wholesale@demousawholesale.com";
+  const B2B_EMAIL = process.env.SEED_B2B_EMAIL || "ravi@ahakonaseema.in";
   const B2B_PASSWORD = process.env.SEED_B2B_PASSWORD || "Wholesale@123456";
 
   // 1. SUPERADMIN
@@ -250,7 +252,7 @@ async function main() {
     data: {
       email: SUPERADMIN_EMAIL,
       passwordHash: await hashPassword(SUPERADMIN_PASSWORD),
-      firstName: "Super",
+      firstName: "Aha",
       lastName: "Admin",
       role: "SUPERADMIN",
       isActive: true,
@@ -265,8 +267,8 @@ async function main() {
     data: {
       email: B2C_EMAIL,
       passwordHash: await hashPassword(B2C_PASSWORD),
-      firstName: "Sarah",
-      lastName: "Connor",
+      firstName: "Ananya",
+      lastName: "Reddy",
       role: "USER",
       isActive: true,
       emailVerifiedAt: new Date(),
@@ -280,8 +282,8 @@ async function main() {
     data: {
       email: B2B_EMAIL,
       passwordHash: await hashPassword(B2B_PASSWORD),
-      firstName: "David",
-      lastName: "Miller",
+      firstName: "Ravi",
+      lastName: "Kumar",
       role: "B2B_USER",
       isActive: true,
       emailVerifiedAt: new Date(),
@@ -297,13 +299,13 @@ async function main() {
   // 1 Retail Product with single transparent India pricing
   const retailProduct = await prisma.product.create({
     data: {
-      name: "Royal Kashmiri Saffron Grade-A",
-      slug: "royal-kashmiri-saffron-grade-a",
-      sku: "SAFFRON-A-01",
-      description: "Premium hand-harvested Grade-A Royal Kashmiri Saffron with high crocin potency.",
-      basePrice: 1999.0,
-      price: 1999.0,
-      oldPrice: 2499.0,
+      name: "Andhra Putharekulu Gift Box",
+      slug: "andhra-putharekulu-gift-box",
+      sku: "PUTHAREKULU-01",
+      description: "Delicate Andhra Putharekulu layered with rice paper, pure ghee and fine sugar, packed fresh for gifting.",
+      basePrice: 699.0,
+      price: 699.0,
+      oldPrice: 799.0,
       stock: 100,
       isActive: true,
       isFeatured: true,
@@ -336,18 +338,18 @@ async function main() {
   // 1 Wholesale Bulk Product with Dynamic Weight Variants (1 Price in ₹ INR)
   await prisma.bulkProduct.create({
     data: {
-      name: "Premium Basmati Rice Wholesale",
-      slug: "premium-basmati-rice-wholesale",
-      sku: "RICE-001",
+      name: "Celebration Mithai Box Wholesale",
+      slug: "celebration-mithai-box-wholesale",
+      sku: "MITHAI-001",
       type: "VARIABLE",
-      category: "Groceries & Daily Needs",
-      brand: "Vanom Organics",
+      category: "Gift Boxes",
+      brand: "Aha Konaseema",
       originCountry: "India",
       basePrice: 450.0,
       price: 450.0,
       moq: 1,
       stock: 500,
-      description: "Aged long-grain aromatic Basmati rice for commercial kitchens, restaurants, and bulk distribution in India.",
+      description: "Assorted Putharekulu and traditional sweets for weddings, festivals, offices, and celebrations across India.",
       isActive: true,
       images: {
         create: [
@@ -362,7 +364,7 @@ async function main() {
         create: [
           {
             name: "500g",
-            sku: "RICE-001-500G",
+            sku: "MITHAI-001-500G",
             weight: 500,
             weightUnit: "g",
             price: 250.0,
@@ -373,7 +375,7 @@ async function main() {
           },
           {
             name: "1kg",
-            sku: "RICE-001-1KG",
+            sku: "MITHAI-001-1KG",
             weight: 1,
             weightUnit: "kg",
             price: 450.0,
@@ -384,7 +386,7 @@ async function main() {
           },
           {
             name: "2kg",
-            sku: "RICE-001-2KG",
+            sku: "MITHAI-001-2KG",
             weight: 2,
             weightUnit: "kg",
             price: 850.0,
@@ -443,7 +445,7 @@ async function main() {
   console.log("\n========================================================");
   console.log("✨ DATABASE RESET & SEED VALIDATED SUCCESSFULLY!");
   console.log("========================================================");
-  console.log("🏢 Organization : Vanom India Enterprise (VANOM-IN)");
+  console.log("🏢 Organization : Aha Konaseema India (AHA-IN)");
   console.log("🏭 Warehouse    : Central India Fulfilment Hub (WH-IN-01 - Mumbai, MH)");
   console.log("💼 B2B Business : Demo India Wholesale Pvt Ltd (IN)");
   console.log("🌎 Country      : India (IN) - 1 Country 1 Price (INR)");

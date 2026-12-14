@@ -1,49 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-deep: #003D2B;
-  --color-brand-primary: #006B3C;
-  --color-brand-fresh: #008C52;
-  --color-brand-light: #EAF7F0;
+  --color-brand-deep: #075B73;
+  --color-brand-primary: #0B9DB2;
+  --color-brand-fresh: #19B7C8;
+  --color-brand-light: #E7F8FA;
 
-  --color-brand-50: #F2FAF5;
-  --color-brand-100: #EAF7F0;
-  --color-brand-200: #C7EBDA;
-  --color-brand-300: #92D6B5;
-  --color-brand-400: #54BC8C;
-  --color-brand-500: #008C52;
-  --color-brand-600: #006B3C;
-  --color-brand-700: #00522E;
-  --color-brand-800: #003D2B;
-  --color-brand-900: #00291D;
-  --color-brand-950: #001A12;
+  --color-brand-50: #F2FCFD;
+  --color-brand-100: #E7F8FA;
+  --color-brand-200: #BDECF0;
+  --color-brand-300: #83D8E0;
+  --color-brand-400: #49C2D0;
+  --color-brand-500: #19B7C8;
+  --color-brand-600: #0B9DB2;
+  --color-brand-700: #087F98;
+  --color-brand-800: #075B73;
+  --color-brand-900: #06475A;
+  --color-brand-950: #043242;
 
-  --color-forest-800: #003D2B;
-  --color-forest-900: #00291D;
-  --color-forest-950: #001A12;
+  --color-forest-800: #075B73;
+  --color-forest-900: #06475A;
+  --color-forest-950: #043242;
 
-  --color-gold-premium: #D9A514;
-  --color-gold-soft: #FFF7DD;
-  --color-gold-50: #FFFDF5;
-  --color-gold-100: #FFF7DD;
-  --color-gold-200: #FFEBB2;
-  --color-gold-300: #FFDC80;
-  --color-gold-400: #F0C240;
-  --color-gold-500: #D9A514;
-  --color-gold-600: #B8860B;
-  --color-gold-700: #946A05;
+  --color-gold-premium: #F3B51B;
+  --color-gold-soft: #FFF9E8;
+  --color-gold-50: #FFFCF1;
+  --color-gold-100: #FFF5C9;
+  --color-gold-200: #FDE49A;
+  --color-gold-300: #FBD164;
+  --color-gold-400: #F6C33B;
+  --color-gold-500: #F3B51B;
+  --color-gold-600: #D7960B;
+  --color-gold-700: #A96E06;
 
   --color-surface: #FFFFFF;
-  --color-surface-muted: #EAF7F0;
-  --color-surface-green: #EAF7F0;
+  --color-surface-muted: #E7F8FA;
+  --color-surface-green: #E7F8FA;
   --color-surface-card: #FFFFFF;
   --color-surface-gold: #FFF7DD;
 
-  --color-text-primary: #0A1F16;
-  --color-text-secondary: #345547;
-  --color-text-muted: #5E7D6F;
+  --color-text-primary: #12313B;
+  --color-text-secondary: #3D6872;
+  --color-text-muted: #6B8A91;
 
-  --color-border: #D2E8DC;
+  --color-border: #CBE7EB;
 }
 
 html {
@@ -51,11 +51,60 @@ html {
 }
 
 body {
-  background-color: var(--color-gold-soft, #FFF7DD);
-  color: var(--color-text-primary);
+  background-color: #fbf7ef;
+  color: #2f211b;
   -webkit-font-smoothing: antialiased;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
+
+/* Mitti Mithai storefront layer */
+.mitti-hero {
+  background: linear-gradient(115deg, #dff5f6 0%, #fffdf5 52%, #fff0c6 100%);
+}
+
+.mitti-hero-pattern {
+  background-image: radial-gradient(#0b9db2 0.7px, transparent 0.7px), radial-gradient(#f3b51b 0.7px, transparent 0.7px);
+  background-position: 0 0, 14px 14px;
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, black, transparent 85%);
+}
+
+.mitti-eyebrow {
+  color: #087f98;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mitti-heading {
+  color: #075b73;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-top: 0.55rem;
+}
+
+.mitti-button-primary,
+.mitti-button-secondary {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 800;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.7rem 1.15rem;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.mitti-button-primary { background: #075b73; color: #fffdf5; box-shadow: 0 10px 22px rgba(7, 91, 115, 0.2); }
+.mitti-button-primary:hover { background: #06475a; transform: translateY(-2px); }
+.mitti-button-secondary { border: 1px solid #83d8e0; color: #075b73; }
+.mitti-button-secondary:hover { background: #fffdf5; transform: translateY(-2px); }
 
 /* Global Pointer Cursor on all interactive elements */
 button,

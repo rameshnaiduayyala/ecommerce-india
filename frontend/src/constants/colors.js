@@ -1,32 +1,23 @@
 /**
- * Vanom Brand Design Tokens & Colors
+ * Aha Konaseema Brand Design Tokens & Colors
  *
- * 🟩 Vanom Deep Green : #003D2B (Sidebar, header, dark containers)
- * 🟩 Vanom Green      : #006B3C (Primary buttons, links, brand accents)
- * 🟩 Fresh Green      : #008C52 (Active states, badges, highlights)
- * 🟩 Light Green      : #EAF7F0 (Cards, backgrounds, subtle tints)
- * 🟨 Premium Gold     : #D9A514 (B2B pricing, premium badges, VIP labels)
- * 🟨 Soft Gold        : #FFF7DD (Premium card backgrounds, warm tints)
+ * Logo palette: river teal, deep blue, coconut green and Konaseema gold.
  */
 
 export const BRAND_COLORS = {
-  // Deep Green - Sidebar, header, high-contrast dark surfaces
-  DEEP_GREEN: "#003D2B",
+  DEEP_GREEN: "#075B73",
 
-  // Vanom Green - Primary buttons, links, key brand actions
-  VANOM_GREEN: "#006B3C",
+  VANOM_GREEN: "#0B9DB2",
 
-  // Fresh Green - Active states, success badges, live indicators, highlights
-  FRESH_GREEN: "#008C52",
+  FRESH_GREEN: "#3BAA59",
 
-  // Light Green - Cards, container backgrounds, subtle green tints
-  LIGHT_GREEN: "#EAF7F0",
+  LIGHT_GREEN: "#E7F8FA",
 
   // Premium Gold - B2B pricing, enterprise labels, VIP tags
-  PREMIUM_GOLD: "#D9A514",
+  PREMIUM_GOLD: "#F3B51B",
 
   // Soft Gold - Premium card backgrounds, warm pill badges
-  SOFT_GOLD: "#FFF7DD",
+  SOFT_GOLD: "#FFF9E8",
 };
 
 export const COLOR_PALETTE = {
@@ -48,14 +39,14 @@ export const COLOR_PALETTE = {
     premiumBg: BRAND_COLORS.SOFT_GOLD,
   },
   text: {
-    primary: "#0A1F16",
-    secondary: "#345547",
-    muted: "#5E7D6F",
-    light: "#EAF7F0",
+    primary: "#12313B",
+    secondary: "#3D6872",
+    muted: "#6B8A91",
+    light: "#E7F8FA",
     gold: BRAND_COLORS.PREMIUM_GOLD,
   },
   border: {
-    default: "#D2E8DC",
+    default: "#CBE7EB",
     focus: BRAND_COLORS.VANOM_GREEN,
     gold: BRAND_COLORS.PREMIUM_GOLD,
   },

@@ -32,7 +32,7 @@ import {
 export function PublicHeader() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { country, setCountry } = useCountryStore();
+  const { country } = useCountryStore();
   const { cart, openCart } = useCartStore();
   const { user, isAuthenticated, activeCompany, logout } = useAuthStore();
 
@@ -109,7 +109,6 @@ export function PublicHeader() {
 
   const [selectedCategory, setSelectedCategory] = useState({ label: "All Categories", slug: "" });
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
-  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -120,7 +119,6 @@ export function PublicHeader() {
   const mobileSearchContainerRef = useRef(null);
   const mobileSearchInputRef = useRef(null);
   const categoryDropdownRef = useRef(null);
-  const countryDropdownRef = useRef(null);
   const userRef = useRef(null);
 
   // Debounce search query by 300ms
@@ -314,9 +312,6 @@ export function PublicHeader() {
       if (categoryDropdownRef.current && !categoryDropdownRef.current.contains(e.target)) {
         setShowCategoryDropdown(false);
       }
-      if (countryDropdownRef.current && !countryDropdownRef.current.contains(e.target)) {
-        setShowCountryDropdown(false);
-      }
       if (userRef.current && !userRef.current.contains(e.target)) {
         setShowUserMenu(false);
       }
@@ -335,7 +330,6 @@ export function PublicHeader() {
   // Close on route change
   useEffect(() => {
     setShowCategoryDropdown(false);
-    setShowCountryDropdown(false);
     setShowUserMenu(false);
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
@@ -374,9 +368,9 @@ export function PublicHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#F7F2DF] border-b border-[#ebdcb0] shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+      <header className="sticky top-0 z-40 bg-[#fffdf5]/95 backdrop-blur-md border-b border-[#cbe7eb] shadow-[0_1px_3px_rgba(7,91,115,0.08)]">
         {/* ─── Main Bar (Logo, Search with Category Selector, Wishlist, Account, Cart) ─── */}
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[68px] flex items-center gap-2 lg:gap-4 relative">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[76px] lg:h-[88px] flex items-center gap-2 lg:gap-4 relative">
           {/* Left: Mobile Menu Trigger & Logo */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
@@ -390,11 +384,7 @@ export function PublicHeader() {
 
             {/* Logo on Medium/Desktop screens */}
             <Link to={ROUTES.HOME} className="hidden lg:flex items-center py-1">
-              <img
-                src="/logo.png"
-                alt="Vanom"
-                className="h-8 sm:h-9 lg:h-11 w-auto object-contain hover:scale-102 transition-transform duration-200"
-              />
+              <img src="/aha-konaseema-logo.png" alt="Aha Konaseema" className="w-[180px] h-auto max-w-none object-contain" />
             </Link>
           </div>
 
@@ -403,7 +393,7 @@ export function PublicHeader() {
             to={ROUTES.HOME}
             className="lg:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center pointer-events-auto z-0"
           >
-            <img src="/logo.png" alt="Vanom" className="h-8 sm:h-9 w-auto object-contain" />
+            <img src="/aha-konaseema-logo.png" alt="Aha Konaseema" className="w-[128px] h-auto max-w-none object-contain" />
           </Link>
 
           {/* Center Search with Integrated Dynamic Category Dropdown */}
@@ -532,28 +522,6 @@ export function PublicHeader() {
                 <Search className="w-[19px] h-[19px] text-gray-700" />
               )}
             </button>
-
-            {/* Country / Currency Selector (Visible in Mobile Landscape & Desktop) */}
-            <div className="relative hidden sm:block shrink-0" ref={countryDropdownRef}>
-              {/* India Store & Currency Indicator */}
-              <div
-                className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border border-[#ebdcb0] bg-white/70 text-gray-800 text-xs font-semibold shadow-2xs select-none shrink-0"
-                title="Store: India (INR · ₹)"
-              >
-                <img
-                  src={country.flagUrl || `https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
-                  alt={country.name}
-                  className="w-4 h-4 rounded-full object-cover border border-gray-200 shrink-0"
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                    if (e.target.nextSibling) e.target.nextSibling.style.display = "inline";
-                  }}
-                />
-                <span className="hidden" style={{ display: "none" }}>{country.flag}</span>
-                <span className="font-bold text-[11px] text-gray-900">{country.code}</span>
-                <span className="text-[10px] text-gray-500 font-normal hidden lg:inline">({country.symbol})</span>
-              </div>
-            </div>
 
             {/* Wishlist */}
             <Link
@@ -807,7 +775,7 @@ export function PublicHeader() {
           <div className="fixed inset-y-0 left-0 w-[85%] max-w-[340px] bg-white shadow-2xl flex flex-col z-50 animate-in slide-in-from-left duration-200">
             {/* Header */}
             <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-[#F7F2DF]">
-              <img src="/logo.png" alt="Vanom" className="h-8 w-auto object-contain" />
+              <img src="/aha-konaseema-logo.png" alt="Aha Konaseema" className="w-[190px] h-auto max-w-none object-contain" />
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-500 cursor-pointer"
@@ -863,19 +831,6 @@ export function PublicHeader() {
                   <Building2 className="w-4 h-4 text-[#006B3C]" />
                   For Business / Wholesale
                 </Link>
-              </div>
-
-              {/* Ship To & Currency Indicator */}
-              <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">
-                    Ship To & Currency
-                  </span>
-                  <span className="text-xs font-bold text-gray-800 flex items-center gap-1.5 mt-0.5">
-                    <span>{country.flag || "🇮🇳"}</span>
-                    <span>{country.name || "India"} ({country.symbol || "₹"} {country.currency || "INR"})</span>
-                  </span>
-                </div>
               </div>
 
               {/* Dynamic Categories Tree Accordion (Parents & Children) */}

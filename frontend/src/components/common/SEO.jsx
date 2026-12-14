@@ -5,18 +5,18 @@ import { Helmet } from "react-helmet-async";
  * Reusable SEO component for dynamic metadata, Open Graph, Twitter Cards, and Schema.org JSON-LD
  */
 export function SEO({
-  title = "Vanom E-Commerce | Global Organic & Wholesale Superstore",
-  description = "Shop certified organic essentials, value combos, and wholesale goods at Vanom. Fast global delivery, authentic products, and 100% purchase protection.",
-  keywords = "ecommerce, organic groceries, value combos, wholesale, spices, nutrition, vanom",
+  title = "Aha Konaseema | Organic Foods & Traditional Flavours",
+  description = "Shop authentic Konaseema foods, Putharekulu, Indian sweets and traditional flavours from Aha Konaseema.",
+  keywords = "Aha Konaseema, Putharekulu, Indian sweets, Konaseema foods, traditional flavours",
   canonical,
   ogType = "website",
   ogImage = "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80",
   schema,
   noindex = false,
 }) {
-  const currentUrl = typeof window !== "undefined" ? window.location.href : "https://vanom.com";
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "https://ahakonaseema.in";
   const finalCanonical = canonical || currentUrl;
-  const siteTitle = title.includes("Vanom") ? title : `${title} | Vanom Store`;
+  const siteTitle = title.includes("Aha Konaseema") ? title : `${title} | Aha Konaseema`;
 
   return (
     <Helmet>
@@ -38,7 +38,7 @@ export function SEO({
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:site_name" content="Vanom" />
+      <meta property="og:site_name" content="Aha Konaseema" />
 
       {/* Twitter Card Tags */}
       <meta name="twitter:card" content="summary_large_image" />

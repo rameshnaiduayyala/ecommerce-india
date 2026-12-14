@@ -8,10 +8,10 @@ import { X, Sparkles } from "lucide-react";
 import { useStoreSettingsStore } from "@/stores/store.store.js";
 
 const DEFAULT_PROMO_MESSAGES = [
-  "Free shipping on orders above ₹999",
-  "Use code VANOM10 for 10% off your first order",
-  "Now delivering to 30+ countries worldwide",
-  "Best Prices Guaranteed • Genuine Brands • Easy Returns",
+  "Free delivery on orders above ₹999",
+  "Freshly packed sweets, delivered across India",
+  "10% off your first mithai box · Use code MITTI10",
+  "Putharekulu, ghee sweets & festive gifting",
 ];
 
 export function AnnouncementBar() {
@@ -48,7 +48,7 @@ export function AnnouncementBar() {
     : [...messages, ...messages];
 
   return (
-    <div className="w-full bg-[#1e5a45] border-b border-[rgb(60,170,130)]/40 text-white select-none z-50">
+    <div className="w-full bg-[#075B73] border-b border-[#F3B51B]/50 text-white select-none z-50">
       <div
         className="max-w-[1400px] mx-auto px-3 sm:px-6 h-8 flex items-center justify-between gap-2"
         style={{ fontSize: "11px" }}
