@@ -33,6 +33,9 @@ import {
   Sparkles,
   CheckCircle2,
   Check,
+  Minus,
+  Plus,
+  MapPin,
 } from "lucide-react";
 
 export function ProductDetailsPage() {
@@ -45,11 +48,13 @@ export function ProductDetailsPage() {
   const [wishlisted, setWishlisted] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
   const [addingToCart, setAddingToCart] = useState(false);
+  const [quantity, setQuantity] = useState(1);
   const [selectedVariantId, setSelectedVariantId] = useState(null);
 
   useEffect(() => {
     setSelectedImage(0);
     setSelectedVariantId(null);
+    setQuantity(1);
     window.scrollTo(0, 0);
   }, [slug]);
 
@@ -266,13 +271,13 @@ export function ProductDetailsPage() {
       slug: product?.slug || slug,
       price: price,
       image: gallery[0] || product?.image,
-      quantity: 1,
+      quantity,
       sku: activeVariant?.sku || product?.sku,
     });
 
     addToast({
       title: "Added to Cart",
-      message: `${itemName} was added to your cart.`,
+      message: `${quantity}× ${itemName} was added to your cart.`,
       type: "success",
     });
 
@@ -328,7 +333,7 @@ export function ProductDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 bg-[#FBFDFB]">
+      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 bg-[#fffdf5]">
         <Spinner size="lg" />
         <p className="text-sm font-semibold text-gray-500 animate-pulse">Loading product details...</p>
       </div>
@@ -337,14 +342,14 @@ export function ProductDetailsPage() {
 
   if (!product) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 p-8 text-center bg-[#FBFDFB]">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 p-8 text-center bg-[#fffdf5]">
         <h2 className="text-2xl font-bold text-gray-900">Product Not Found</h2>
         <p className="text-sm text-gray-500 max-w-md">
           The requested product could not be found or has been removed from the catalog.
         </p>
         <Link
           to="/products"
-          className="mt-2 px-6 py-2.5 bg-[#006B3C] hover:bg-[#003D2B] text-white rounded-xl text-xs font-bold transition-all shadow-sm"
+          className="mt-2 rounded-full bg-[#075b73] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0b9db2]"
         >
           Browse All Products
         </Link>
@@ -353,27 +358,27 @@ export function ProductDetailsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBFDFB] text-gray-800 pb-24">
+    <div className="min-h-screen bg-[#fffdf5] pb-24 text-[#12313b]">
       <SEO
-        title={`${title} - Buy Online | Vanom`}
-        description={subtitle || `Buy ${title} online with best cross-border prices and free shipping.`}
+        title={`${title} - Buy Online | Aha Konaseema`}
+        description={subtitle || `Buy ${title} online from Aha Konaseema. Traditional Indian sweets and Putharekulu, packed fresh.`}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
 
         {/* ─── Breadcrumbs ─── */}
-        <nav className="flex items-center gap-1.5 text-xs text-gray-400 mb-6">
-          <Link to="/" className="hover:text-gray-700 transition-colors">Home</Link>
-          <ChevronRight className="w-3 h-3 text-gray-300" />
-          <Link to="/products" className="hover:text-gray-700 transition-colors">{categoryName}</Link>
+        <nav className="mb-6 flex items-center gap-1.5 text-xs text-[#78959b]">
+          <Link to="/" className="transition-colors hover:text-[#075b73]">Home</Link>
+          <ChevronRight className="h-3 w-3 text-[#b7d6da]" />
+          <Link to="/products" className="transition-colors hover:text-[#075b73]">{categoryName}</Link>
           {brand && (
             <>
               <ChevronRight className="w-3 h-3 text-gray-300" />
-              <span className="text-gray-400">{brand}</span>
+              <span className="text-[#78959b]">{brand}</span>
             </>
           )}
           <ChevronRight className="w-3 h-3 text-gray-300" />
-          <span className="font-semibold text-gray-700 truncate max-w-[180px] sm:max-w-xs">{title}</span>
+          <span className="max-w-[180px] truncate font-semibold text-[#075b73] sm:max-w-xs">{title}</span>
         </nav>
 
         {/* ─── Main Product Section ─── */}
@@ -388,28 +393,28 @@ export function ProductDetailsPage() {
           />
 
           {/* ── RIGHT: Product Info Panel ── */}
-          <div className="lg:col-span-6 lg:sticky lg:top-6 space-y-5">
+          <div className="space-y-5 rounded-[30px] border border-[#dcecef] bg-white p-5 shadow-[0_14px_40px_rgba(7,91,115,.07)] sm:p-7 lg:sticky lg:top-6 lg:col-span-6">
 
             {/* Brand + Wishlist + Share row */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap">
                 {brandName && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-black tracking-widest uppercase bg-[#003D2B] text-white shadow-sm">
+                    <span className="inline-flex items-center rounded-full bg-[#075b73] px-3 py-1 text-[10px] font-black uppercase tracking-[.12em] text-white shadow-sm">
                     {brandName}
                   </span>
                 )}
                 {product?.isBestSeller && (
-                  <span className="inline-flex items-center gap-1 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#c84b42] px-3 py-1 text-[10px] font-bold text-white shadow-sm">
                     #1 Best Seller
                   </span>
                 )}
                 {product?.isNew && (
-                  <span className="inline-flex items-center gap-1 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#f3b51b] px-3 py-1 text-[10px] font-bold text-[#075b73] shadow-sm">
                     New Launch
                   </span>
                 )}
                 {product?.isFeatured && !product?.isBestSeller && (
-                  <span className="inline-flex items-center gap-1 bg-violet-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f8fa] px-3 py-1 text-[10px] font-bold text-[#075b73] shadow-sm">
                     Featured
                   </span>
                 )}
@@ -446,7 +451,7 @@ export function ProductDetailsPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-[28px] font-extrabold text-gray-900 leading-tight tracking-tight">
+              <h1 className="text-2xl font-black leading-tight tracking-[-.025em] text-[#12313b] sm:text-[34px]">
               {title}
             </h1>
 
@@ -457,32 +462,32 @@ export function ProductDetailsPage() {
                   <Star key={s} className="w-3.5 h-3.5 fill-[#F9BC15] text-[#F9BC15]" />
                 ))}
               </div>
-              <span className="text-sm font-bold text-gray-800">{rating}</span>
-              <span className="text-xs text-gray-400">({reviewsCount.toLocaleString()} ratings)</span>
-              <span className="w-px h-3 bg-gray-200 mx-0.5" />
-              <span className="text-xs text-gray-500">{answeredQuestions} answered questions</span>
-              <span className="text-xs text-gray-400">in <span className="font-semibold text-gray-600">{categoryName}</span></span>
+              <span className="text-sm font-bold text-[#12313b]">{rating}</span>
+              <span className="text-xs text-[#78959b]">({reviewsCount.toLocaleString()} ratings)</span>
+              <span className="mx-0.5 h-3 w-px bg-[#dcecef]" />
+              <span className="text-xs text-[#78959b]">{answeredQuestions} answered questions</span>
+              <span className="text-xs text-[#78959b]">in <span className="font-semibold text-[#075b73]">{categoryName}</span></span>
             </div>
 
             {/* Divider */}
-            <div className="h-px bg-gray-100" />
+            <div className="h-px bg-[#e7f1f2]" />
 
             {/* Price block */}
             <div className="space-y-1">
               <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-none">
+                <span className="text-3xl font-black leading-none tracking-tight text-[#c84b42] sm:text-4xl">
                   {formatPrice(price, country.currency, country.symbol)}
                 </span>
-                <span className="text-sm text-gray-400 line-through font-medium">
+                <span className="text-sm font-medium text-[#91a8ac] line-through">
                   {formatPrice(mrp, country.currency, country.symbol)}
                 </span>
                 {discount > 0 && (
-                  <span className="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
+                  <span className="rounded-full border border-[#f1d98a] bg-[#fff7d8] px-2.5 py-1 text-xs font-bold text-[#9a6b0b]">
                     {discount}% OFF
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-gray-400">Inclusive of all taxes.{deliveryInfoText ? ` ${deliveryInfoText}.` : ""}</p>
+              <p className="text-[11px] text-[#78959b]">Inclusive of all taxes. {deliveryInfoText || "Packed fresh for every order."}</p>
             </div>
 
             {/* Variant Selector */}
@@ -502,14 +507,19 @@ export function ProductDetailsPage() {
             />
 
             {/* Action Buttons */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="flex items-center gap-3 pt-1">
+              <div className="flex h-14 shrink-0 items-center rounded-2xl border border-[#b8d9df] bg-[#f8fdfd] px-1">
+                <button type="button" onClick={() => setQuantity((current) => Math.max(1, current - 1))} disabled={isOutOfStock} aria-label="Decrease quantity" className="flex h-11 w-9 items-center justify-center rounded-xl text-[#075b73] transition-colors hover:bg-[#e7f8fa] disabled:opacity-40"><Minus className="h-4 w-4" /></button>
+                <span className="w-8 text-center text-base font-black text-[#12313b]">{quantity}</span>
+                <button type="button" onClick={() => setQuantity((current) => current + 1)} disabled={isOutOfStock} aria-label="Increase quantity" className="flex h-11 w-9 items-center justify-center rounded-xl text-[#075b73] transition-colors hover:bg-[#e7f8fa] disabled:opacity-40"><Plus className="h-4 w-4" /></button>
+              </div>
               <button
                 type="button"
                 onClick={handleAddToCart}
                 disabled={isOutOfStock}
-                className={`py-3.5 px-4 rounded-2xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98] ${isOutOfStock
-                    ? "border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed"
-                    : "border-[#006B3C] text-[#006B3C] hover:bg-[#006B3C]/8 hover:shadow-sm"
+                className={`flex h-14 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl border-2 px-4 text-sm font-black transition-all active:scale-[0.98] ${isOutOfStock
+                    ? "cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400"
+                    : "border-[#075b73] text-[#075b73] hover:bg-[#e7f8fa] hover:shadow-sm"
                   }`}
               >
                 {isOutOfStock ? (
@@ -521,8 +531,8 @@ export function ProductDetailsPage() {
                   </>
                 ) : (
                   <>
-                    <ShoppingCart className="w-4 h-4" />
-                    <span>Add to Cart</span>
+                    <ShoppingCart className="h-4 w-4" />
+                    <span>Add to Bag</span>
                   </>
                 )}
               </button>
@@ -531,9 +541,9 @@ export function ProductDetailsPage() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={isOutOfStock}
-                className={`py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm ${isOutOfStock
+                className={`hidden h-14 rounded-2xl px-4 text-sm font-black transition-all active:scale-[0.98] shadow-sm sm:flex sm:min-w-[132px] sm:items-center sm:justify-center sm:gap-2 ${isOutOfStock
                     ? "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
-                    : "bg-[#006B3C] hover:bg-[#005230] text-white cursor-pointer hover:shadow-md hover:shadow-emerald-900/20"
+                    : "cursor-pointer bg-[#075b73] text-white hover:bg-[#0b9db2] hover:shadow-md hover:shadow-[#075b73]/20"
                   }`}
               >
                 <Zap className="w-4 h-4 fill-white" />

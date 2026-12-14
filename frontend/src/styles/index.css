@@ -106,6 +106,26 @@ body {
 .mitti-button-secondary { border: 1px solid #83d8e0; color: #075b73; }
 .mitti-button-secondary:hover { background: #fffdf5; transform: translateY(-2px); }
 
+/* Compact auth forms: keep the primary fields comfortably within one viewport. */
+.auth-form-card > form {
+  gap: 0.8rem;
+}
+
+.auth-form-card > form > * + * {
+  margin-top: 0.8rem !important;
+}
+
+.auth-form-card input,
+.auth-form-card select {
+  min-height: 2.55rem;
+  padding-bottom: 0.55rem !important;
+  padding-top: 0.55rem !important;
+}
+
+.auth-form-card {
+  box-shadow: 0 18px 45px rgba(7, 91, 115, 0.12);
+}
+
 /* Global Pointer Cursor on all interactive elements */
 button,
 [role="button"],

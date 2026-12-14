@@ -16,27 +16,27 @@ export { ForgotPasswordPage } from "./ForgotPasswordPage.jsx";
 const VALUE_PROPOSITIONS = [
   {
     icon: ShoppingBag,
-    title: "Shop Global Products",
-    description: "Browse 10,000+ natural products",
-    color: "bg-amber-100/80 text-amber-800",
+    title: "Traditional sweets",
+    description: "Putharekulu, mithai & savouries",
+    color: "bg-[#FFF5C9] text-[#A96E06]",
   },
   {
     icon: Truck,
-    title: "Fast & Reliable Delivery",
-    description: "Trusted shipping across 30+ countries",
-    color: "bg-emerald-100/80 text-emerald-800",
+    title: "Freshly packed",
+    description: "Made for every Indian celebration",
+    color: "bg-[#E7F8FA] text-[#087F98]",
   },
   {
     icon: ShieldCheck,
-    title: "Secure & Safe",
-    description: "Your data is always protected",
-    color: "bg-teal-100/80 text-teal-800",
+    title: "Secure checkout",
+    description: "Safe payments in INR",
+    color: "bg-[#E7F8FA] text-[#075B73]",
   },
   {
     icon: Leaf,
-    title: "Sustainable & Natural",
-    description: "Ethically sourced, farm fresh products",
-    color: "bg-lime-100/80 text-lime-800",
+    title: "Made in India",
+    description: "Konaseema flavours, delivered across India",
+    color: "bg-[#E6F4E8] text-[#3B8B4B]",
   },
 ];
 
@@ -51,40 +51,35 @@ export function RegisterPage() {
   } = useRegisterForm();
 
   return (
-    <div className="relative min-h-[92vh] flex items-center justify-center py-10 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#e8eedd]">
-      {/* ── Background Landscape Image ── */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/vanom-login-bg.webp')" }}
-      />
-
-      {/* ── Soft Natural Vignette Gradient (allows landscape to breathe while keeping card crisp) ── */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#dbe5d1]/65 via-[#eaf0e2]/30 to-transparent" />
+    <div className="relative min-h-[92vh] flex items-center justify-center py-4 sm:py-6 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#eefafa]">
+      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#19B7C8]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-[#F3B51B]/20 blur-3xl" />
 
       <SEO
-        title="Create Your Account | Vanom"
-        description="Join Vanom to shop premium natural superfoods, ayurvedic herbs, and farm-fresh organic products."
+        title="Create Your Account | Aha Konaseema"
+        description="Create your Aha Konaseema account to shop Putharekulu, Indian sweets, savouries and gift boxes."
         noindex={true}
       />
 
       {/* ── Main Two-Column Container (Top-Aligned Matching Reference Design) ── */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch rounded-[32px] border border-white bg-white/70 p-4 shadow-[0_28px_80px_rgba(7,91,115,.16)] backdrop-blur-xl lg:p-6">
         {/* ── Left Column: Value Proposition & Brand Header ── */}
-        <div className="lg:col-span-5 space-y-6 lg:space-y-7 pt-1 lg:pt-3">
+        <div className="lg:col-span-5 space-y-6 lg:space-y-7 rounded-[26px] bg-[#075B73] p-7 text-white sm:p-10 lg:pt-10">
           {/* Badge: Join Vanom */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-emerald-600/20 text-[#006B3C] text-xs font-bold shadow-xs backdrop-blur-sm">
-            <Leaf className="w-3.5 h-3.5 fill-[#006B3C]" />
-            <span>Join Vanom</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#19B7C8]/30 text-[#BDECF0] text-xs font-bold shadow-xs backdrop-blur-sm">
+            <Leaf className="w-3.5 h-3.5 fill-[#F3B51B] text-[#F3B51B]" />
+            <span>Join Aha Konaseema</span>
           </div>
 
           {/* Heading */}
           <div className="space-y-3">
-            <h1 className="text-4xl sm:text-5xl font-black text-[#0f2d1e] tracking-tight leading-[1.08]">
-              Create Your <br />
-              Account
+            <img src="/aha-konaseema-logo.png" alt="Aha Konaseema" className="mb-7 w-[230px] drop-shadow-xl" />
+            <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-[1.08]">
+              Your sweet <br />
+              journey starts here.
             </h1>
-            <p className="text-sm sm:text-base text-[#244b36] font-medium leading-relaxed max-w-md">
-              Sign up for personal shopping, express checkout, and order tracking.
+            <p className="text-sm sm:text-base text-[#BDECF0] font-medium leading-relaxed max-w-md">
+              Create an account for faster checkout, fresh Indian sweets, and easy order tracking.
             </p>
           </div>
 
@@ -100,10 +95,10 @@ export function RegisterPage() {
                     <Icon className="w-5 h-5 stroke-[2.2]" />
                   </div>
                   <div>
-                    <h2 className="text-xs sm:text-sm font-bold text-[#0f2d1e] leading-snug">
+                    <h2 className="text-xs sm:text-sm font-bold text-white leading-snug">
                       {item.title}
                     </h2>
-                    <p className="text-xs text-[#355f48] font-medium">
+                    <p className="text-xs text-[#BDECF0]/75 font-medium">
                       {item.description}
                     </p>
                   </div>

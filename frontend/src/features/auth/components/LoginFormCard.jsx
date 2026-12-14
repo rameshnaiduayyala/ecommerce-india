@@ -68,13 +68,13 @@ export function LoginFormCard({
   };
 
   return (
-    <div className="relative">
+    <div className="auth-form-card relative">
       {/* Outer Glow / Ambient Lighting */}
       <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-b from-emerald-500/20 via-emerald-500/5 to-transparent blur-xl pointer-events-none" />
 
       <form
         onSubmit={onSubmit}
-        className="relative p-6 sm:p-9 rounded-[28px] bg-white/95 backdrop-blur-xl border border-white/60 shadow-2xl shadow-emerald-950/20 space-y-5"
+        className="relative p-5 sm:p-7 rounded-[28px] bg-white/95 backdrop-blur-xl border border-white/60 shadow-2xl shadow-emerald-950/20 space-y-4"
       >
         {/* Error Message Text Banner */}
         {errorMessage && (

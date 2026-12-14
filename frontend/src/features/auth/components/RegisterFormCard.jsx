@@ -27,13 +27,13 @@ export function RegisterFormCard({
   const [agreeTerms, setAgreeTerms] = useState(true);
 
   return (
-    <div className="bg-white rounded-3xl sm:rounded-[32px] p-6 sm:p-9 shadow-2xl shadow-emerald-950/15 border border-slate-100 max-w-xl w-full">
+    <div className="auth-form-card bg-white rounded-3xl sm:rounded-[32px] p-5 sm:p-7 shadow-2xl shadow-emerald-950/15 border border-slate-100 max-w-xl w-full">
       {/* ── Top Account Type Switcher (Retail Customer vs Business / Wholesale) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
         {/* Active: Retail Customer */}
-        <div className="p-3 sm:p-3.5 rounded-2xl bg-emerald-50/70 border-2 border-[#006B3C] flex items-center justify-between gap-3 shadow-2xs">
+        <div className="p-3 sm:p-3.5 rounded-2xl bg-[#E7F8FA] border-2 border-[#0B9DB2] flex items-center justify-between gap-3 shadow-2xs">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#006B3C] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#BDECF0] text-[#075B73] flex items-center justify-center shrink-0">
               <User className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -45,7 +45,7 @@ export function RegisterFormCard({
               </p>
             </div>
           </div>
-          <div className="w-5 h-5 rounded-full bg-[#006B3C] text-white flex items-center justify-center shrink-0">
+          <div className="w-5 h-5 rounded-full bg-[#0B9DB2] text-white flex items-center justify-center shrink-0">
             <Check className="w-3 h-3 stroke-[3]" />
           </div>
         </div>
@@ -77,7 +77,7 @@ export function RegisterFormCard({
           Create Retail Account
         </h2>
         <p className="text-xs text-slate-500 font-medium">
-          Join Vanom and start shopping your favorite natural products.
+          Join Aha Konaseema and start shopping authentic Indian sweets.
         </p>
       </div>
 
@@ -132,7 +132,7 @@ export function RegisterFormCard({
         </div>
 
         {/* ── Email Address & Country/Region ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 gap-3.5">
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-800">
               Email Address <span className="text-rose-500">*</span>
@@ -151,7 +151,7 @@ export function RegisterFormCard({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="hidden">
             <label className="text-xs font-bold text-slate-800">
               Country / Region <span className="text-rose-500">*</span>
             </label>

@@ -8,8 +8,15 @@ export function formatImageUrl(url) {
   if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
     return url;
   }
-  const cleanPath = url.startsWith("/") ? url : `/${url}`;
-  return `${SERVER_ORIGIN}${cleanPath}`;
+
+  const cleanPath = url.replace(/^\/+/, "");
+  // Uploaded media is returned by the API as a storage key, for example
+  // `products/abc.webp`. Local files are served by Fastify under /static/.
+  const isStorageKey = /^(products|categories|brands|users|banners|general|reviews)\//i.test(cleanPath);
+  if (isStorageKey) return `${SERVER_ORIGIN}/static/${cleanPath}`;
+
+  if (url.startsWith("/")) return `${SERVER_ORIGIN}/${cleanPath}`;
+  return `${SERVER_ORIGIN}/${cleanPath}`;
 }
 
 export function isVideoUrl(url) {
@@ -30,22 +37,33 @@ export function resolveProductImageUrl(product) {
   // 1. Direct string images or media asset objects
   let rawUrl = null;
 
+  const getImageUrl = (image) => {
+    if (typeof image === "string") return image;
+    if (!image || typeof image !== "object") return null;
+    return (
+      image.url ||
+      image.imageUrl ||
+      image.file?.url ||
+      image.mediaAsset?.url ||
+      image.mediaAsset?.path ||
+      image.path ||
+      image.mediaAssetId ||
+      null
+    );
+  };
+
   if (Array.isArray(product.images) && product.images.length > 0) {
     const imgItem =
       product.images.find((img) => {
-        const u = typeof img === "string" ? img : img.url || img.mediaAsset?.url || img.mediaAssetId;
+        const u = getImageUrl(img);
         return u && !isVideoUrl(u);
       }) || product.images[0];
 
-    if (typeof imgItem === "string") {
-      rawUrl = imgItem;
-    } else if (imgItem) {
-      rawUrl = imgItem.url || imgItem.mediaAsset?.url || imgItem.mediaAsset?.path || imgItem.mediaAssetId || imgItem.file?.url;
-    }
+    rawUrl = getImageUrl(imgItem);
   }
 
   if (!rawUrl) {
-    rawUrl = product.imageUrl || product.image;
+    rawUrl = getImageUrl(product.imageUrl) || getImageUrl(product.image);
   }
 
   if (!rawUrl) {
